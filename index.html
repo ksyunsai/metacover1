@@ -93,17 +93,6 @@
       gap: 48px;
       align-items: center;
     }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(249, 115, 22, 0.2);
-      border: 1px solid rgba(249, 115, 22, 0.5);
-      color: #fdba74;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
     .hero h1 {
       font-size: clamp(30px, 4vw, 44px);
       font-weight: 900;
@@ -405,7 +394,7 @@
     <div class="container nav-inner">
       <a href="#" class="logo">Meta<span>Cover</span>™</a>
       <nav>
-        <a href="#why">문제점</a>
+        <a href="#why">도입 배경</a>
         <a href="#how">작동 원리</a>
         <a href="#flood-map">하천범람예상도</a>
         <a href="#showcase">모델·컬러</a>
@@ -421,7 +410,6 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="badge">특허 출원 · 필터 결합형 업그레이드</span>
         <h1>낙엽 차단과 자동 배수를 동시에,<br /><span class="accent">스스로 떠오르는 메타커버</span></h1>
         <p>
           발포실리콘의 뛰어난 부력과 중앙 Ø200mm 그물망 필터를 결합해 평상시 악취·낙엽·담배꽁초를 차단하고,
@@ -516,7 +504,7 @@
     </div>
   </section>
 
-  <!-- Why -->
+  <!-- Why / Background -->
   <section id="why">
     <div class="container">
       <div class="sec-head">
@@ -850,12 +838,12 @@
       let edgeY = 148, midY = 150, meshY = 146;
       if (v <= 50) {
         const t = v / 50;
-        edgeY = 148 - t * 14; // 양측 끝단 먼저 부상
+        edgeY = 148 - t * 14;
         midY = 150 - t * 3;
         meshY = 146 - t * 3;
       } else {
         const t = (v - 50) / 50;
-        edgeY = 134 - t * 24; // 전체 최대 부상
+        edgeY = 134 - t * 24;
         midY = 147 - t * 35;
         meshY = 143 - t * 35;
       }

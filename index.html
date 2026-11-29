@@ -1,1554 +1,952 @@
 <!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MetaCover™ (메타커버) | 낙엽 차단과 자동 배수를 동시에, 스마트 빗물받이 덮개</title>
-    <!-- Pretendard & Noto Sans KR 웹폰트 -->
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#070C18',
-                            900: '#0F172A',
-                            800: '#1E293B',
-                            700: '#334155',
-                        },
-                        brand: {
-                            orange: '#F97316',
-                            orangeDark: '#EA580C',
-                            terracotta: '#C85A32',
-                            charcoal: '#374151',
-                        },
-                        drain: {
-                            400: '#38BDF8',
-                            500: '#0EA5E9',
-                            600: '#0284C7',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
-            color: #0F172A;
-            background-color: #FFFFFF;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaCover™ | 스스로 떠오르는 스마트 빗물받이 덮개</title>
+  <meta name="description" content="낙엽 차단과 자동 배수를 동시에. 발포실리콘 부상 배수 구조와 중앙 Ø200mm 그물망 필터를 결합한 차세대 도시 방재 빗물받이 덮개 메타커버(MetaCover)." />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --slate: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg-soft: #f8fafc;
+      --white: #ffffff;
+      --cyan: #0ea5e9;
+      --cyan-dark: #0284c7;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --terracotta: #c25e3c;
+      --charcoal: #334155;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
 
-        /* 커스텀 수위 슬라이더 */
-        input[type="range"].water-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            background: #334155;
-            height: 8px;
-            border-radius: 9999px;
-            outline: none;
-        }
-        input[type="range"].water-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: #F97316;
-            border: 3px solid #FFFFFF;
-            cursor: pointer;
-            box-shadow: 0 2px 10px rgba(249, 115, 22, 0.55);
-            transition: transform 0.15s ease;
-        }
-        input[type="range"].water-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.14);
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
 
-        /* 빗줄기 애니메이션 */
-        @keyframes rainFall {
-            0% { transform: translateY(-24px); opacity: 0; }
-            20% { opacity: 0.9; }
-            90% { opacity: 0.85; }
-            100% { transform: translateY(155px); opacity: 0; }
-        }
-        .rain-drop {
-            animation: rainFall 0.85s linear infinite;
-        }
-        .rain-heavy .rain-drop {
-            animation-duration: 0.45s;
-        }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-        /* 배수 화살표 유동 애니메이션 */
-        @keyframes flowDown {
-            0% { stroke-dashoffset: 24; }
-            100% { stroke-dashoffset: 0; }
-        }
-        .flow-line {
-            stroke-dasharray: 6 6;
-            animation: flowDown 0.65s linear infinite;
-        }
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .logo span { color: var(--orange); }
+    nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--cyan-dark); }
+    .nav-cta {
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--white) !important;
+      font-weight: 700;
+    }
+    .nav-cta:hover { background: var(--navy-light); }
 
-        /* 끝단 부상 화살표 펄스 */
-        @keyframes liftPulse {
-            0%, 100% { transform: translateY(0px); opacity: 0.9; }
-            50% { transform: translateY(-5px); opacity: 1; }
-        }
-        .lift-arrow {
-            animation: liftPulse 1.3s ease-in-out infinite;
-        }
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
+      color: var(--white);
+      padding: 72px 0 80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.2);
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      color: #fdba74;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      letter-spacing: -0.8px;
+    }
+    .hero h1 .accent { color: #38bdf8; }
+    .hero p {
+      font-size: 16px;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--orange); color: var(--white); }
+    .btn-cyan { background: var(--cyan); color: var(--white); }
+    .hero-specs {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .hero-specs strong { color: var(--white); font-size: 15px; display: block; }
 
-        /* FAQ 아코디언 */
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
-            opacity: 0;
-        }
-        .faq-item.open .faq-answer {
-            max-height: 360px;
-            opacity: 1;
-        }
-        .faq-item.open .faq-chevron {
-            transform: rotate(180deg);
-        }
-    </style>
+    /* Simulator Card */
+    .sim-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sim-title { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .sim-toggle {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .sim-stage-box {
+      background: #0b1220;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 14px;
+    }
+    .sim-stage-box svg { width: 100%; height: auto; display: block; }
+    .sim-controls { display: flex; flex-direction: column; gap: 12px; }
+    .sim-stage-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stage-btn {
+      padding: 9px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.7);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .stage-btn.active {
+      background: var(--cyan);
+      color: var(--white);
+      border-color: var(--cyan);
+    }
+    .sim-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .sim-slider-row input[type="range"] { flex: 1; accent-color: var(--cyan); cursor: pointer; }
+    .sim-status {
+      font-size: 13px;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.85);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--cyan);
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .bg-soft { background: var(--bg-soft); }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .sec-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--cyan-dark);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .sec-head p { font-size: 16px; color: var(--slate); }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 19px; font-weight: 800; margin-bottom: 10px; color: var(--navy); }
+    .card p { font-size: 14px; color: var(--slate); }
+
+    /* Showcase */
+    .showcase-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .showcase-svg-box {
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .showcase-svg-box svg { width: 100%; height: auto; display: block; }
+    .opt-group { margin-bottom: 22px; }
+    .opt-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; display: block; }
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .pill-btn.active { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.15); }
+    .spec-list { list-style: none; border-top: 1px solid var(--border); padding-top: 16px; }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .spec-list li span { color: var(--muted); }
+    .spec-list li strong { color: var(--navy); }
+
+    /* Flood Map Section */
+    .map-frame-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 700px;
+      border: 0;
+      display: block;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--white); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: var(--navy); color: var(--white); font-weight: 700; }
+    td.highlight { background: #f0f9ff; font-weight: 700; color: var(--navy); }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 18px 22px;
+      background: none;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: var(--slate);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 14px;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { font-size: 20px; transition: transform 0.2s; color: var(--cyan-dark); }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 56px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-logo { font-size: 22px; font-weight: 900; color: var(--white); margin-bottom: 10px; }
+    .footer-logo span { color: var(--orange); }
+    .footer-info { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+    .footer-info a { color: #38bdf8; text-decoration: none; }
+    .footer-info a:hover { text-decoration: underline; }
+    .footer-copy { padding-top: 22px; font-size: 13px; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .showcase-wrap, .grid-3, .grid-2, .footer-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .map-frame-wrap iframe { height: 520px; }
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-brand-orange selection:text-white">
+<body>
 
-    <!-- ==================== 1. 상단 고정 네비게이션 ==================== -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- 브랜드 로고 -->
-                <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                    <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center shadow-sm group-hover:bg-brand-orange transition-colors">
-                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="6" width="18" height="8" rx="3" fill="currentColor" fill-opacity="0.2"/>
-                            <circle cx="12" cy="10" r="2.2" fill="#F97316" stroke="none"/>
-                            <path d="M4 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2" stroke="#38BDF8"/>
-                        </svg>
-                    </div>
-                    <div class="flex flex-col">
-                        <div class="text-xl font-black tracking-tight leading-none">
-                            <span class="text-navy-900">Meta</span><span class="text-brand-orange">Cover</span><sup class="text-[10px] font-bold text-slate-400 ml-0.5">™</sup>
-                        </div>
-                        <span class="text-[10px] font-bold text-slate-500 tracking-wider uppercase mt-1">FLEXIBLE FLOATING STORM-DRAIN COVER</span>
-                    </div>
-                </a>
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Meta<span>Cover</span>™</a>
+      <nav>
+        <a href="#why">문제점</a>
+        <a href="#how">작동 원리</a>
+        <a href="#flood-map">하천범람예상도</a>
+        <a href="#showcase">모델·컬러</a>
+        <a href="#details">설계 디테일</a>
+        <a href="#compare">실증 비교</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-cta">문의 안내</a>
+      </nav>
+    </div>
+  </header>
 
-                <!-- 데스크톱 메뉴 -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
-                    <a href="#problem" class="hover:text-brand-orange transition-colors">문제점</a>
-                    <a href="#mechanism" class="hover:text-brand-orange transition-colors">작동 원리</a>
-                    <a href="#showcase" class="hover:text-brand-orange transition-colors">제품 쇼케이스</a>
-                    <a href="#details" class="hover:text-brand-orange transition-colors">설계 디테일</a>
-                    <a href="#comparison" class="hover:text-brand-orange transition-colors">실증 비교</a>
-                    <a href="#usecases" class="hover:text-brand-orange transition-colors">적용 분야</a>
-                    <a href="#faq" class="hover:text-brand-orange transition-colors">FAQ</a>
-                </nav>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">특허 출원 · 필터 결합형 업그레이드</span>
+        <h1>낙엽 차단과 자동 배수를 동시에,<br /><span class="accent">스스로 떠오르는 메타커버</span></h1>
+        <p>
+          발포실리콘의 뛰어난 부력과 중앙 Ø200mm 그물망 필터를 결합해 평상시 악취·낙엽·담배꽁초를 차단하고,
+          강우 시에는 양측 끝단부터 부상해 배수 면적을 최대화하는 차세대 도시 방재 빗물받이 덮개입니다.
+        </p>
+        <div class="hero-btns">
+          <a href="#how" class="btn btn-primary">작동 원리 보기</a>
+          <a href="#flood-map" class="btn btn-cyan">🗺️ 하천범람예상도 보기</a>
+        </div>
+        <div class="hero-specs">
+          <div><strong>500 × 370 mm</strong>표준 그레이팅 호환</div>
+          <div><strong>Ø 200 mm</strong>중앙 원형 그물망 필터</div>
+          <div><strong>5.0 → 3.5 mm</strong>중앙 유도 상면 경사</div>
+          <div><strong>최대 5 cm+</strong>수위 연동 자동 부상</div>
+        </div>
+      </div>
 
-                <!-- 우측 CTA & 모바일 햄버거 -->
-                <div class="flex items-center gap-2.5">
-                    <a href="#footer-contact" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-sm font-bold text-white bg-navy-900 hover:bg-brand-orange rounded-xl shadow-sm transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                        문의 안내
-                    </a>
-                    <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
-                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-                </div>
-            </div>
+      <!-- Interactive Simulator -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">3단계 끝단 우선 부유 시뮬레이터</span>
+          <button id="autoToggle" class="sim-toggle" type="button">자동재생: ON</button>
+        </div>
+        <div class="sim-stage-box">
+          <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" aria-label="메타커버 부상 배수 단면 시뮬레이터">
+            <!-- Sky / Rain -->
+            <rect width="460" height="220" fill="#0b1220" />
+            <g id="rainDrops" opacity="0" stroke="#38bdf8" stroke-width="2" stroke-linecap="round">
+              <line x1="60" y1="15" x2="54" y2="32" />
+              <line x1="130" y1="10" x2="124" y2="28" />
+              <line x1="210" y1="18" x2="204" y2="36" />
+              <line x1="290" y1="12" x2="284" y2="30" />
+              <line x1="370" y1="16" x2="364" y2="34" />
+              <line x1="415" y1="22" x2="409" y2="40" />
+            </g>
+
+            <!-- Water Level -->
+            <rect id="waterRect" x="0" y="175" width="460" height="45" fill="rgba(14,165,233,0.45)" />
+
+            <!-- Grating Bars -->
+            <rect x="30" y="160" width="400" height="16" rx="3" fill="#475569" />
+            <g fill="#0f172a">
+              <rect x="55" y="160" width="18" height="16" />
+              <rect x="95" y="160" width="18" height="16" />
+              <rect x="135" y="160" width="18" height="16" />
+              <rect x="175" y="160" width="18" height="16" />
+              <rect x="215" y="160" width="18" height="16" />
+              <rect x="255" y="160" width="18" height="16" />
+              <rect x="295" y="160" width="18" height="16" />
+              <rect x="335" y="160" width="18" height="16" />
+              <rect x="375" y="160" width="18" height="16" />
+            </g>
+
+            <!-- Drain Flow Arrows -->
+            <g id="flowArrows" opacity="0" fill="#38bdf8">
+              <polygon points="180,185 188,185 184,204" />
+              <polygon points="230,185 238,185 234,208" />
+              <polygon points="280,185 288,185 284,204" />
+            </g>
+
+            <!-- Fixed Anchors (2-stage legs) -->
+            <g fill="#1e293b" stroke="#64748b" stroke-width="1.5">
+              <rect x="108" y="140" width="14" height="38" rx="2" />
+              <rect x="100" y="174" width="30" height="6" rx="2" />
+              <rect x="338" y="140" width="14" height="38" rx="2" />
+              <rect x="330" y="174" width="30" height="6" rx="2" />
+            </g>
+
+            <!-- MetaCover Flexible Body -->
+            <path id="coverBody" d="M 65 148 Q 230 150 395 148 L 395 158 Q 230 160 65 158 Z" fill="#f97316" />
+            <!-- Center Mesh Filter -->
+            <rect id="coverMesh" x="180" y="146" width="100" height="6" rx="2" fill="#1e293b" />
+          </svg>
         </div>
 
-        <!-- 모바일 드롭다운 메뉴 -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
-            <a href="#problem" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-orange">문제점</a>
-            <a href="#mechanism" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-orange">작동 원리</a>
-            <a href="#showcase" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-orange">제품 쇼케이스</a>
-            <a href="#details" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-orange">설계 디테일</a>
-            <a href="#comparison" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-orange">실증 비교</a>
-            <a href="#usecases" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-orange">적용 분야</a>
-            <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-orange">FAQ</a>
-            <div class="pt-3">
-                <a href="#footer-contact" class="mobile-nav-link block w-full text-center px-4 py-3 text-base font-bold text-white bg-navy-900 hover:bg-brand-orange rounded-xl transition-colors">
-                    문의 안내
-                </a>
-            </div>
+        <div class="sim-controls">
+          <div class="sim-stage-btns">
+            <button class="stage-btn active" data-level="0" type="button">1. 평상시</button>
+            <button class="stage-btn" data-level="50" type="button">2. 소량 강우</button>
+            <button class="stage-btn" data-level="100" type="button">3. 강한 강우</button>
+          </div>
+          <div class="sim-slider-row">
+            <span>수위</span>
+            <input id="waterSlider" type="range" min="0" max="100" value="0" />
+            <span id="waterVal">0%</span>
+          </div>
+          <div id="simStatus" class="sim-status">
+            <strong>1단계 평상시:</strong> 커버가 그레이팅에 밀착되어 낙엽·담배꽁초·악취 유입을 차단합니다.
+          </div>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 2. 히어로 섹션 & 3단계 실시간 애니메이션 시뮬레이터 ==================== -->
-    <section class="relative pt-24 pb-16 lg:pt-32 lg:pb-24 bg-navy-900 text-white overflow-hidden">
-        <!-- 배경 엔지니어링 도트 그리드 & 글로우 -->
-        <div class="absolute inset-0 opacity-[0.07]" style="background-image: radial-gradient(#94A3B8 1px, transparent 1px); background-size: 26px 26px;"></div>
-        <div class="absolute -top-24 -right-24 w-[28rem] h-[28rem] bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-drain-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-                <!-- 좌측: 브랜드 카피 & 핵심 스펙 필 -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/15 border border-brand-orange/40 text-orange-300 text-xs font-bold">
-                        <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-                        FLEXIBLE FLOATING STORM-DRAIN COVER · 특허 출원 심사 중
-                    </div>
-
-                    <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight leading-[1.24] text-white">
-                        낙엽 차단과 자동 배수를 동시에,<br>
-                        <span class="text-brand-orange">더 스마트한 도시 배수 커버</span><br>
-                        <span class="text-white">MetaCover</span><sup class="text-lg font-bold text-brand-orange ml-0.5">™</sup>
-                    </h1>
-
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                        발포실리콘의 강력한 부력과 <strong class="text-white">중앙 Ø200mm 원형 그물망 필터</strong>를 결합해 평상시 악취·낙엽·담배꽁초 유입을 차단하고, 강우 시에는 <strong class="text-drain-400">양측 끝단부터 먼저 부상</strong>해 배수 면적을 극대화하는 차세대 빗물받이 덮개입니다.
-                    </p>
-
-                    <!-- 핵심 스펙 필 -->
-                    <div class="flex flex-wrap gap-2">
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-800 border border-slate-700/90 text-xs font-bold text-slate-100">
-                            <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>500 × 370 mm 표준 규격
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-800 border border-slate-700/90 text-xs font-bold text-slate-100">
-                            <span class="w-1.5 h-1.5 rounded-full bg-drain-400"></span>Ø 200 mm 중앙 필터
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-800 border border-slate-700/90 text-xs font-bold text-slate-100">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>500g 부상력 검증
-                        </span>
-                    </div>
-
-                    <!-- 메인 앵커 버튼 2종 -->
-                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                        <a href="#mechanism" class="inline-flex items-center justify-center gap-2 px-6 py-4 text-sm sm:text-base font-bold text-white bg-brand-orange hover:bg-brand-orangeDark rounded-xl shadow-lg shadow-brand-orange/30 transition-all">
-                            작동 원리 보기
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-                        </a>
-                        <a href="#showcase" class="inline-flex items-center justify-center gap-2 px-6 py-4 text-sm sm:text-base font-bold text-slate-100 bg-navy-800 hover:bg-navy-700 border border-slate-700 rounded-xl transition-all">
-                            제품 스펙 보기
-                            <svg class="w-5 h-5 text-drain-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 우측: 3단계 끝단 우선 부유 인터랙티브 애니메이션 시뮬레이터 -->
-                <div class="lg:col-span-7">
-                    <div class="bg-navy-800/95 border border-slate-700/90 rounded-2xl p-4 sm:p-6 shadow-2xl">
-                        <!-- 상단 컨트롤 바: 타이틀 + 컬러 스위처 + 모델 토글 + 자동재생 -->
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-orange">LIVE 3-STAGE SIMULATOR</span>
-                                    <span id="sim-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-200 border border-slate-600 transition-colors">
-                                        1단계 · 평상시 (무강우)
-                                    </span>
-                                </div>
-                                <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5">끝단 우선 부유 · 자동 배수 시뮬레이터</h2>
-                            </div>
-
-                            <!-- 컬러 / 모델 / 자동재생 컨트롤 -->
-                            <div class="flex flex-wrap items-center gap-2">
-                                <div class="flex items-center gap-1.5 bg-navy-900 px-2.5 py-1.5 rounded-xl border border-slate-700" title="커버 컬러 변경">
-                                    <button type="button" data-sim-color="orange" aria-label="세이프티 오렌지" class="sim-color-btn w-5 h-5 rounded-full bg-[#F97316] ring-2 ring-white ring-offset-2 ring-offset-navy-900 transition-transform hover:scale-110"></button>
-                                    <button type="button" data-sim-color="charcoal" aria-label="차콜 그레이" class="sim-color-btn w-5 h-5 rounded-full bg-[#4B5563] transition-transform hover:scale-110"></button>
-                                    <button type="button" data-sim-color="terracotta" aria-label="테라코타" class="sim-color-btn w-5 h-5 rounded-full bg-[#C85A32] transition-transform hover:scale-110"></button>
-                                </div>
-                                <button id="sim-type-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-navy-900 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition-colors">
-                                    필터 결합형
-                                </button>
-                                <button id="sim-autoplay-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-orange/20 hover:bg-brand-orange/30 border border-brand-orange/50 text-xs font-bold text-orange-300 transition-colors">
-                                    <span id="autoplay-dot" class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
-                                    <span id="autoplay-text">자동재생 ON</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- SVG 단면 라이브 애니메이션 뷰포트 -->
-                        <div class="relative w-full rounded-xl bg-navy-950 border border-slate-700/80 overflow-hidden aspect-[16/10]">
-                            <svg id="sim-svg" viewBox="0 0 560 350" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.72"/>
-                                        <stop offset="100%" stop-color="#0284C7" stop-opacity="0.92"/>
-                                    </linearGradient>
-                                    <linearGradient id="asphaltGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#334155"/>
-                                        <stop offset="100%" stop-color="#1E293B"/>
-                                    </linearGradient>
-                                    <linearGradient id="drainPitGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#0B1324"/>
-                                        <stop offset="100%" stop-color="#04070F"/>
-                                    </linearGradient>
-                                </defs>
-
-                                <!-- 배경 (야외 도로 상부) -->
-                                <rect x="0" y="0" width="560" height="225" fill="#0B1324"/>
-
-                                <!-- 빗줄기 레이어 -->
-                                <g id="sim-rain" opacity="0" class="transition-opacity duration-300">
-                                    <line x1="55" y1="10" x2="45" y2="38" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" class="rain-drop" style="animation-delay:0s;"/>
-                                    <line x1="115" y1="4" x2="105" y2="32" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" class="rain-drop" style="animation-delay:0.2s;"/>
-                                    <line x1="175" y1="18" x2="165" y2="46" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" class="rain-drop" style="animation-delay:0.4s;"/>
-                                    <line x1="235" y1="8" x2="225" y2="36" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" class="rain-drop" style="animation-delay:0.1s;"/>
-                                    <line x1="295" y1="14" x2="285" y2="42" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" class="rain-drop" style="animation-delay:0.35s;"/>
-                                    <line x1="355" y1="6" x2="345" y2="34" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" class="rain-drop" style="animation-delay:0.55s;"/>
-                                    <line x1="415" y1="16" x2="405" y2="44" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" class="rain-drop" style="animation-delay:0.25s;"/>
-                                    <line x1="475" y1="10" x2="465" y2="38" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" class="rain-drop" style="animation-delay:0.45s;"/>
-                                    <line x1="525" y1="12" x2="515" y2="40" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" class="rain-drop" style="animation-delay:0.15s;"/>
-                                </g>
-
-                                <!-- 하수관 내부 & 도로 지반 -->
-                                <rect x="115" y="225" width="330" height="125" fill="url(#drainPitGrad)"/>
-                                <rect x="0" y="225" width="115" height="125" fill="url(#asphaltGrad)"/>
-                                <rect x="445" y="225" width="115" height="125" fill="url(#asphaltGrad)"/>
-                                <line x1="0" y1="225" x2="115" y2="225" stroke="#64748B" stroke-width="2"/>
-                                <line x1="445" y1="225" x2="560" y2="225" stroke="#64748B" stroke-width="2"/>
-
-                                <!-- 평상시 악취 차단 표현 -->
-                                <g id="sim-odor" opacity="1" class="transition-opacity duration-300">
-                                    <path d="M210 305 Q202 290 210 278 Q218 266 210 255" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" opacity="0.45"/>
-                                    <path d="M280 310 Q272 295 280 282 Q288 270 280 258" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" opacity="0.45"/>
-                                    <path d="M350 305 Q342 290 350 278 Q358 266 350 255" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" opacity="0.45"/>
-                                    <text x="280" y="332" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="600">평상시 그레이팅 밀착 · 악취·담배꽁초·낙엽 유입 차단</text>
-                                </g>
-
-                                <!-- 노면 수위 (동적 조절) -->
-                                <rect id="sim-water" x="0" y="225" width="560" height="0" fill="url(#waterGrad)"/>
-
-                                <!-- 중앙 필터 배수 흐름 (2단계 & 3단계) -->
-                                <g id="sim-center-flow" opacity="0" class="transition-opacity duration-300">
-                                    <path d="M240 220 L240 310" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" class="flow-line"/>
-                                    <polygon points="240,318 234,306 246,306" fill="#38BDF8"/>
-                                    <path d="M280 220 L280 315" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" class="flow-line"/>
-                                    <polygon points="280,323 274,311 286,311" fill="#7DD3FC"/>
-                                    <path d="M320 220 L320 310" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" class="flow-line"/>
-                                    <polygon points="320,318 314,306 326,306" fill="#38BDF8"/>
-                                </g>
-
-                                <!-- 측면/하부 360° 대용량 우회 배수 흐름 (3단계 폭우 시) -->
-                                <g id="sim-side-flow" opacity="0" class="transition-opacity duration-300">
-                                    <path d="M90 198 Q145 198 158 238 L158 308" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" class="flow-line"/>
-                                    <polygon points="158,318 151,304 165,304" fill="#38BDF8"/>
-                                    <path d="M470 198 Q415 198 402 238 L402 308" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" class="flow-line"/>
-                                    <polygon points="402,318 395,304 409,304" fill="#38BDF8"/>
-                                    <text x="280" y="338" text-anchor="middle" fill="#7DD3FC" font-size="11.5" font-weight="700">중앙 필터 + 하부 360° 배수로 동시 개방 (폭우 대용량 배수)</text>
-                                </g>
-
-                                <!-- 스틸 그레이팅 격자 -->
-                                <g id="grating">
-                                    <rect x="115" y="225" width="330" height="14" fill="#475569" rx="2"/>
-                                    <rect x="130" y="225" width="20" height="14" fill="#0B1324"/>
-                                    <rect x="164" y="225" width="20" height="14" fill="#0B1324"/>
-                                    <rect x="198" y="225" width="20" height="14" fill="#0B1324"/>
-                                    <rect x="232" y="225" width="20" height="14" fill="#0B1324"/>
-                                    <rect x="266" y="225" width="28" height="14" fill="#0B1324"/>
-                                    <rect x="308" y="225" width="20" height="14" fill="#0B1324"/>
-                                    <rect x="342" y="225" width="20" height="14" fill="#0B1324"/>
-                                    <rect x="376" y="225" width="20" height="14" fill="#0B1324"/>
-                                    <rect x="410" y="225" width="20" height="14" fill="#0B1324"/>
-                                </g>
-
-                                <!-- 2단 조립식 하부 고정부 (단면 기준 좌/우) -->
-                                <g id="mount-posts">
-                                    <g id="post-left">
-                                        <rect id="stem-left" x="167" y="210" width="12" height="58" rx="2" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
-                                        <rect id="clip-left" x="160" y="264" width="26" height="8" rx="2.5" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
-                                    </g>
-                                    <g id="post-right">
-                                        <rect id="stem-right" x="381" y="210" width="12" height="58" rx="2" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
-                                        <rect id="clip-right" x="374" y="264" width="26" height="8" rx="2.5" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
-                                    </g>
-                                </g>
-
-                                <!-- 메타커버 발포실리콘 본체 (동적 곡선 경로) -->
-                                <g id="metacover-body">
-                                    <path id="cover-bevel-path" d="M 122 214 Q 280 218 438 214 L 438 225 Q 280 225 122 225 Z" fill="#1E293B"/>
-                                    <path id="cover-main-path" d="M 122 206 Q 280 213 438 206 L 438 218 Q 280 222 122 218 Z" fill="#F97316" stroke="#FED7AA" stroke-width="1.2"/>
-
-                                    <!-- 중앙 원형 그물망 필터 (Ø200mm) -->
-                                    <g id="cover-center-filter">
-                                        <rect x="225" y="210" width="110" height="9" rx="3" fill="#111827" stroke="#475569" stroke-width="1"/>
-                                        <line x1="242" y1="210" x2="242" y2="219" stroke="#64748B" stroke-width="1.5"/>
-                                        <line x1="261" y1="210" x2="261" y2="219" stroke="#64748B" stroke-width="1.5"/>
-                                        <line x1="280" y1="210" x2="280" y2="219" stroke="#64748B" stroke-width="1.5"/>
-                                        <line x1="299" y1="210" x2="299" y2="219" stroke="#64748B" stroke-width="1.5"/>
-                                        <line x1="318" y1="210" x2="318" y2="219" stroke="#64748B" stroke-width="1.5"/>
-                                    </g>
-
-                                    <!-- 체크밸브형 중앙 배수공 -->
-                                    <g id="cover-center-valve" opacity="0">
-                                        <rect x="245" y="211" width="70" height="7" rx="2" fill="#0F172A" stroke="#F97316" stroke-width="1"/>
-                                        <circle cx="264" cy="214.5" r="2" fill="#38BDF8"/>
-                                        <circle cx="280" cy="214.5" r="2" fill="#38BDF8"/>
-                                        <circle cx="296" cy="214.5" r="2" fill="#38BDF8"/>
-                                    </g>
-
-                                    <!-- 상부 고정 캡 2개 -->
-                                    <rect id="cap-left" x="163" y="203" width="20" height="6" rx="2" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
-                                    <rect id="cap-right" x="377" y="203" width="20" height="6" rx="2" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
-
-                                    <!-- 커버 위 낙엽 -->
-                                    <g id="leaf-left" transform="translate(132, 198)">
-                                        <path d="M0 7 Q10 -2 22 5 Q11 11 0 7 Z" fill="#D97706"/>
-                                        <path d="M3 6 L18 5" stroke="#78350F" stroke-width="1"/>
-                                    </g>
-                                    <g id="leaf-right" transform="translate(404, 197) rotate(10)">
-                                        <path d="M0 7 Q10 -2 22 5 Q11 11 0 7 Z" fill="#B45309"/>
-                                        <path d="M3 6 L18 5" stroke="#78350F" stroke-width="1"/>
-                                    </g>
-                                </g>
-
-                                <!-- 끝단 우선 부유 화살표 -->
-                                <g id="edge-lift-arrows" opacity="0" class="transition-opacity duration-300">
-                                    <g class="lift-arrow">
-                                        <path d="M108 205 Q102 182 114 166" fill="none" stroke="#F97316" stroke-width="3.2" stroke-linecap="round"/>
-                                        <polygon points="118,160 107,165 117,173" fill="#F97316"/>
-                                    </g>
-                                    <g class="lift-arrow">
-                                        <path d="M452 205 Q458 182 446 166" fill="none" stroke="#F97316" stroke-width="3.2" stroke-linecap="round"/>
-                                        <polygon points="442,160 443,173 453,165" fill="#F97316"/>
-                                    </g>
-                                </g>
-
-                                <!-- 부상 높이 치수 배지 (3단계) -->
-                                <g id="height-indicator" opacity="0" class="transition-opacity duration-300">
-                                    <line x1="454" y1="176" x2="454" y2="224" stroke="#F97316" stroke-width="2" stroke-dasharray="3 2"/>
-                                    <line x1="448" y1="176" x2="460" y2="176" stroke="#F97316" stroke-width="2"/>
-                                    <line x1="448" y1="224" x2="460" y2="224" stroke="#F97316" stroke-width="2"/>
-                                    <rect x="464" y="182" width="88" height="36" rx="8" fill="#0F172A" fill-opacity="0.92" stroke="#F97316" stroke-width="1.2"/>
-                                    <text x="508" y="197" text-anchor="middle" fill="#FDBA74" font-size="9.5" font-weight="700">부상 높이</text>
-                                    <text x="508" y="211" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">최대 5cm+</text>
-                                </g>
-
-                                <!-- 상단 2단계 안내 라벨 -->
-                                <g id="stage2-label" opacity="0" class="transition-opacity duration-300">
-                                    <rect x="172" y="128" width="216" height="28" rx="8" fill="#0F172A" fill-opacity="0.9" stroke="#38BDF8" stroke-width="1.2"/>
-                                    <text x="280" y="146" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700">끝단 우선 부유 → 중앙 Ø200mm 필터 유도</text>
-                                </g>
-                            </svg>
-                        </div>
-
-                        <!-- 하단 컨트롤러: 3단계 버튼 + 수위 슬라이더 -->
-                        <div class="mt-4 space-y-3.5">
-                            <div class="grid grid-cols-3 gap-2">
-                                <button type="button" data-stage="0" class="stage-btn px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-brand-orange text-white shadow-sm transition-all">
-                                    1. 평상시 (무강우)
-                                </button>
-                                <button type="button" data-stage="50" class="stage-btn px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-navy-900 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">
-                                    2. 소량 강우 (초기 배수)
-                                </button>
-                                <button type="button" data-stage="100" class="stage-btn px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-navy-900 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">
-                                    3. 강한 강우 (수위 상승)
-                                </button>
-                            </div>
-
-                            <div class="bg-navy-900/90 rounded-xl p-3.5 border border-slate-700/70">
-                                <div class="flex items-center justify-between text-xs font-semibold text-slate-300 mb-2">
-                                    <span>노면 수위 직접 조절 (0~100%)</span>
-                                    <span id="sim-level-text" class="text-brand-orange font-extrabold">수위 0% · 평상시</span>
-                                </div>
-                                <input id="sim-slider" type="range" min="0" max="100" value="0" class="w-full water-slider" aria-label="강우 수위 조절">
-                                <p id="sim-desc" class="text-xs text-slate-400 mt-2 leading-relaxed">
-                                    커버가 그레이팅에 안정적으로 안착하여 악취·담배꽁초·낙엽 유입을 차단합니다.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- Why -->
+  <section id="why">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">WHY METACOVER</span>
+        <h2>기존 빗물받이 덮개는 왜 폭우 때 침수를 부를까요?</h2>
+        <p>평상시 악취와 쓰레기를 막으려 설치한 덮개가 정작 폭우 시 배수로를 막아 도심 침수의 원인이 됩니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3>고정형 덮개·고무판의 배수 차단</h3>
+          <p>임의로 덮어둔 고무판이나 장판은 비가 올 때 치우지 않으면 빗물이 전혀 빠지지 않아 도로 침수를 유발합니다.</p>
         </div>
-    </section>
-
-    <!-- ==================== 3. 문제 제기 (Why MetaCover) ==================== -->
-    <section id="problem" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-14">
-                <span class="text-sm font-extrabold text-brand-orange tracking-wider uppercase">Why MetaCover</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-900 mt-2 tracking-tight">
-                    기존 빗물받이 덮개는 왜 폭우 때 침수를 부를까요?
-                </h2>
-                <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                    악취와 쓰레기를 막기 위해 설치한 기존 그물망·고정형 덮개가 집중호우 시 오히려 배수로를 막아 도심 침수의 원인이 되고 있습니다.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="rounded-2xl p-7 bg-slate-50 border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2.5">그물망 덮개의 낙엽·비닐 막힘</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        젖은 낙엽과 비닐이 촘촘한 그물망에 달라붙으면 순식간에 배수 면적이 막혀 빗물이 하수관으로 들어가지 못하고 도로로 역류합니다.
-                    </p>
-                </div>
-
-                <div class="rounded-2xl p-7 bg-slate-50 border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2.5">고정형 덮개의 수동 관리 한계</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        악취 차단용 고무판이나 장판은 비가 오기 전 관리 인력이 일일이 치워야 하며, 야간 돌발 호우 시 침수 피해를 급격히 키웁니다.
-                    </p>
-                </div>
-
-                <div class="rounded-2xl p-7 bg-slate-50 border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-12 h-12 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center mb-5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2.5">반복되는 악취·담배꽁초 민원</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        침수 우려로 덮개를 치워두면 담배꽁초와 쓰레기가 하수관에 쌓여 준설 비용이 증가하고, 여름철 악취·해충 민원이 끊이지 않습니다.
-                    </p>
-                </div>
-            </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3>그물망의 낙엽·이물질 막힘</h3>
+          <p>기존 그물망은 낙엽과 담배꽁초가 젖어 달라붙으면 물빠짐 면적이 급감해 폭우 대응력을 잃어버립니다.</p>
         </div>
-    </section>
-
-    <!-- ==================== 4. 3단계 작동 원리 (How It Works) ==================== -->
-    <section id="mechanism" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-14">
-                <span class="text-sm font-extrabold text-brand-orange tracking-wider uppercase">How It Works</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-900 mt-2 tracking-tight">
-                    강우량에 따라 스스로 대응하는 3단계 자동 부상 원리
-                </h2>
-                <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                    별도의 전력이나 센서 없이 순수 발포실리콘 부력과 상면 경사 설계만으로 평상시 차단부터 폭우 대용량 배수까지 완벽하게 대응합니다.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- 1단계 -->
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold">STEP 01 · 평상시 (무강우)</span>
-                        <span class="text-xs font-bold text-slate-400">차단 모드</span>
-                    </div>
-                    <div class="h-32 rounded-xl bg-navy-900 mb-5 flex items-center justify-center p-3 overflow-hidden">
-                        <svg viewBox="0 0 240 100" class="w-full h-full">
-                            <rect x="20" y="64" width="200" height="10" rx="2" fill="#475569"/>
-                            <path d="M30 50 Q120 55 210 50 L210 64 L30 64 Z" fill="#F97316"/>
-                            <rect x="85" y="53" width="70" height="8" rx="2" fill="#0F172A"/>
-                            <rect x="52" y="48" width="12" height="36" rx="2" fill="#334155"/>
-                            <rect x="176" y="48" width="12" height="36" rx="2" fill="#334155"/>
-                            <text x="120" y="28" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="700">그레이팅 밀착 안착</text>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">그레이팅 밀착 · 이물질 차단</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        커버가 그레이팅에 안정적으로 밀착 안착하여 하수구 악취·해충 발생을 억제하고, 담배꽁초·낙엽·쓰레기 유입을 원천 차단합니다.
-                    </p>
-                </div>
-
-                <!-- 2단계 -->
-                <div class="bg-white rounded-2xl p-6 border border-drain-400/50 shadow-sm flex flex-col">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-drain-500/15 text-drain-600 text-xs font-extrabold">STEP 02 · 소량 강우 (초기 배수)</span>
-                        <span class="text-xs font-bold text-drain-600">끝단 우선 부유</span>
-                    </div>
-                    <div class="h-32 rounded-xl bg-navy-900 mb-5 flex items-center justify-center p-3 overflow-hidden">
-                        <svg viewBox="0 0 240 100" class="w-full h-full">
-                            <rect x="0" y="52" width="240" height="48" fill="#0284C7" fill-opacity="0.35"/>
-                            <rect x="20" y="64" width="200" height="10" rx="2" fill="#475569"/>
-                            <!-- 끝단이 먼저 휘어 부상하는 형상 -->
-                            <path d="M26 36 Q120 56 214 36 L214 46 Q120 64 26 46 Z" fill="#F97316"/>
-                            <rect x="85" y="47" width="70" height="8" rx="2" fill="#0F172A"/>
-                            <path d="M120 58 L120 88" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 3"/>
-                            <polygon points="120,94 114,84 126,84" fill="#38BDF8"/>
-                            <path d="M18 46 L18 26" stroke="#F97316" stroke-width="2.5"/>
-                            <polygon points="18,20 13,28 23,28" fill="#F97316"/>
-                            <path d="M222 46 L222 26" stroke="#F97316" stroke-width="2.5"/>
-                            <polygon points="222,20 217,28 227,28" fill="#F97316"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">끝단 우선 부유 · 중앙 유도 배수</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        양측 끝단(5.0mm)이 먼저 살짝 부상하고 5.0mm→3.5mm 상면 경사 구조를 따라 빗물을 중앙 Ø200mm 그물망 필터로 유도해 초기 물고임을 방지합니다.
-                    </p>
-                </div>
-
-                <!-- 3단계 -->
-                <div class="bg-white rounded-2xl p-6 border border-brand-orange/50 shadow-sm flex flex-col">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-orange-50 text-brand-orangeDark text-xs font-extrabold">STEP 03 · 강한 강우 (수위 상승)</span>
-                        <span class="text-xs font-bold text-brand-orangeDark">최대 5cm+ 부상</span>
-                    </div>
-                    <div class="h-32 rounded-xl bg-navy-900 mb-5 flex items-center justify-center p-3 overflow-hidden">
-                        <svg viewBox="0 0 240 100" class="w-full h-full">
-                            <rect x="0" y="34" width="240" height="66" fill="#0284C7" fill-opacity="0.45"/>
-                            <rect x="20" y="68" width="200" height="10" rx="2" fill="#475569"/>
-                            <!-- 전체 최대 5cm+ 부상 -->
-                            <path d="M26 22 Q120 30 214 22 L214 33 Q120 40 26 33 Z" fill="#F97316"/>
-                            <rect x="52" y="30" width="10" height="44" rx="2" fill="#334155"/>
-                            <rect x="46" y="74" width="22" height="6" rx="2" fill="#94A3B8"/>
-                            <rect x="178" y="30" width="10" height="44" rx="2" fill="#334155"/>
-                            <rect x="172" y="74" width="22" height="6" rx="2" fill="#94A3B8"/>
-                            <!-- 360도 우회 배수 화살표 -->
-                            <path d="M34 52 L34 90" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 3"/>
-                            <path d="M120 42 L120 90" stroke="#7DD3FC" stroke-width="3.5" stroke-dasharray="4 3"/>
-                            <path d="M206 52 L206 90" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 3"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">커버 전체 부상 · 대용량 360° 개방</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        수위가 상승하면 커버 전체가 최대 약 5cm 이상 부상해 배수 면적을 최대화하며, 하부 고정부의 걸림 구조가 급류에도 유실 없이 안정적으로 유지합니다.
-                    </p>
-                </div>
-            </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3>기계식·무게추 방식의 고장 및 비용</h3>
+          <p>경첩이나 무게추 구조는 토사 끼임과 부식으로 오작동이 잦고, 설치·유지보수 비용 부담이 큽니다.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 5. 인터랙티브 제품 모델 & 컬러 쇼케이스 ==================== -->
-    <section id="showcase" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-14">
-                <span class="text-sm font-extrabold text-brand-orange tracking-wider uppercase">Interactive Product Showcase</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-900 mt-2 tracking-tight">
-                    설치 환경에 맞추는 2가지 모델 · 3가지 컬러 옵션
-                </h2>
-                <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                    아래 버튼을 눌러 <strong class="text-navy-900">필터 결합형 / 체크밸브형</strong> 모델과 <strong class="text-navy-900">3가지 프리미엄 컬러</strong>를 실시간으로 비교해 보세요.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <!-- 좌측: 인터랙티브 탑뷰 SVG 치수 도면 -->
-                <div class="lg:col-span-7 bg-navy-900 rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-800">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <span id="showcase-model-tag" class="px-3 py-1 rounded-full bg-brand-orange/20 border border-brand-orange/50 text-orange-300 text-xs font-extrabold">
-                            필터 결합형 업그레이드
-                        </span>
-                        <span id="showcase-color-tag" class="text-xs font-bold text-slate-300">
-                            세이프티 오렌지 (Safety Orange)
-                        </span>
-                    </div>
-
-                    <div class="w-full aspect-[16/11] flex items-center justify-center">
-                        <svg viewBox="0 0 560 390" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-                            <!-- 배경 스틸 그레이팅 패턴 -->
-                            <rect x="20" y="20" width="520" height="350" rx="18" fill="#0B1324" stroke="#1E293B" stroke-width="2"/>
-                            <g stroke="#1E293B" stroke-width="6">
-                                <line x1="65" y1="24" x2="65" y2="366"/>
-                                <line x1="115" y1="24" x2="115" y2="366"/>
-                                <line x1="165" y1="24" x2="165" y2="366"/>
-                                <line x1="215" y1="24" x2="215" y2="366"/>
-                                <line x1="265" y1="24" x2="265" y2="366"/>
-                                <line x1="315" y1="24" x2="315" y2="366"/>
-                                <line x1="365" y1="24" x2="365" y2="366"/>
-                                <line x1="415" y1="24" x2="415" y2="366"/>
-                                <line x1="465" y1="24" x2="465" y2="366"/>
-                                <line x1="515" y1="24" x2="515" y2="366"/>
-                            </g>
-
-                            <!-- 메타커버 외곽 다크 베벨 프레임 (500 x 370 비율) -->
-                            <rect x="85" y="55" width="390" height="270" rx="26" fill="#1F2937" stroke="#475569" stroke-width="2.5"/>
-                            <!-- 메타커버 발포실리콘 본체 (컬러 동적 변경) -->
-                            <rect id="sc-body" x="95" y="65" width="370" height="250" rx="20" fill="#F97316" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2" class="transition-colors duration-300"/>
-
-                            <!-- 모서리 고정부 포인트 4개 -->
-                            <g id="sc-mounts">
-                                <g transform="translate(118, 86)">
-                                    <rect x="0" y="0" width="32" height="26" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
-                                    <circle cx="16" cy="13" r="5" fill="#CBD5E1"/>
-                                </g>
-                                <g transform="translate(410, 86)">
-                                    <rect x="0" y="0" width="32" height="26" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
-                                    <circle cx="16" cy="13" r="5" fill="#CBD5E1"/>
-                                </g>
-                                <g transform="translate(118, 268)">
-                                    <rect x="0" y="0" width="32" height="26" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
-                                    <circle cx="16" cy="13" r="5" fill="#CBD5E1"/>
-                                </g>
-                                <g transform="translate(410, 268)">
-                                    <rect x="0" y="0" width="32" height="26" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
-                                    <circle cx="16" cy="13" r="5" fill="#CBD5E1"/>
-                                </g>
-                            </g>
-
-                            <!-- 모델 A: 중앙 원형 그물망 필터 (Ø 200 mm) -->
-                            <g id="sc-mesh-group" class="transition-opacity duration-300">
-                                <circle cx="280" cy="182" r="76" fill="#0F172A" stroke="#334155" stroke-width="5"/>
-                                <clipPath id="meshClip">
-                                    <circle cx="280" cy="182" r="72"/>
-                                </clipPath>
-                                <g clip-path="url(#meshClip)" stroke="#334155" stroke-width="4">
-                                    <line x1="224" y1="110" x2="224" y2="254"/>
-                                    <line x1="246" y1="110" x2="246" y2="254"/>
-                                    <line x1="268" y1="110" x2="268" y2="254"/>
-                                    <line x1="292" y1="110" x2="292" y2="254"/>
-                                    <line x1="314" y1="110" x2="314" y2="254"/>
-                                    <line x1="336" y1="110" x2="336" y2="254"/>
-                                    <line x1="208" y1="130" x2="352" y2="130"/>
-                                    <line x1="208" y1="152" x2="352" y2="152"/>
-                                    <line x1="208" y1="174" x2="352" y2="174"/>
-                                    <line x1="208" y1="196" x2="352" y2="196"/>
-                                    <line x1="208" y1="218" x2="352" y2="218"/>
-                                    <line x1="208" y1="240" x2="352" y2="240"/>
-                                </g>
-                                <!-- Ø 200 mm 치수선 -->
-                                <line x1="208" y1="182" x2="352" y2="182" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="4 3"/>
-                                <rect x="234" y="169" width="92" height="26" rx="7" fill="#0F172A" fill-opacity="0.92" stroke="#38BDF8" stroke-width="1.2"/>
-                                <text x="280" y="186" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">Ø 200 mm</text>
-                            </g>
-
-                            <!-- 모델 B: 체크밸브형 중앙 배수공 4구 -->
-                            <g id="sc-valve-group" opacity="0" class="transition-opacity duration-300">
-                                <!-- 십자형 체크밸브 4개 -->
-                                <g transform="translate(245, 152)" fill="#1E293B">
-                                    <ellipse cx="0" cy="-9" rx="3" ry="7"/><ellipse cx="0" cy="9" rx="3" ry="7"/>
-                                    <ellipse cx="-9" cy="0" rx="7" ry="3"/><ellipse cx="9" cy="0" rx="7" ry="3"/>
-                                </g>
-                                <g transform="translate(315, 152)" fill="#1E293B">
-                                    <ellipse cx="0" cy="-9" rx="3" ry="7"/><ellipse cx="0" cy="9" rx="3" ry="7"/>
-                                    <ellipse cx="-9" cy="0" rx="7" ry="3"/><ellipse cx="9" cy="0" rx="7" ry="3"/>
-                                </g>
-                                <g transform="translate(245, 212)" fill="#1E293B">
-                                    <ellipse cx="0" cy="-9" rx="3" ry="7"/><ellipse cx="0" cy="9" rx="3" ry="7"/>
-                                    <ellipse cx="-9" cy="0" rx="7" ry="3"/><ellipse cx="9" cy="0" rx="7" ry="3"/>
-                                </g>
-                                <g transform="translate(315, 212)" fill="#1E293B">
-                                    <ellipse cx="0" cy="-9" rx="3" ry="7"/><ellipse cx="0" cy="9" rx="3" ry="7"/>
-                                    <ellipse cx="-9" cy="0" rx="7" ry="3"/><ellipse cx="9" cy="0" rx="7" ry="3"/>
-                                </g>
-                                <rect x="218" y="170" width="124" height="24" rx="7" fill="#0F172A" fill-opacity="0.88" stroke="#38BDF8" stroke-width="1.2"/>
-                                <text x="280" y="186" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="800">체크밸브형 중앙 배수공</text>
-                            </g>
-
-                            <!-- 브랜드 음각 로고 -->
-                            <text x="280" y="294" text-anchor="middle" fill="#0F172A" fill-opacity="0.5" font-size="20" font-weight="900" letter-spacing="0.5">MetaCover™</text>
-
-                            <!-- 가로 500 mm 치수선 (하단) -->
-                            <line x1="85" y1="346" x2="475" y2="346" stroke="#FFFFFF" stroke-width="1.8"/>
-                            <line x1="85" y1="338" x2="85" y2="354" stroke="#FFFFFF" stroke-width="1.8"/>
-                            <line x1="475" y1="338" x2="475" y2="354" stroke="#FFFFFF" stroke-width="1.8"/>
-                            <rect x="235" y="334" width="90" height="24" rx="6" fill="#FFFFFF"/>
-                            <text x="280" y="350" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="900">500 mm</text>
-
-                            <!-- 세로 370 mm 치수선 (좌측) -->
-                            <line x1="56" y1="55" x2="56" y2="325" stroke="#FFFFFF" stroke-width="1.8"/>
-                            <line x1="48" y1="55" x2="64" y2="55" stroke="#FFFFFF" stroke-width="1.8"/>
-                            <line x1="48" y1="325" x2="64" y2="325" stroke="#FFFFFF" stroke-width="1.8"/>
-                            <rect x="20" y="177" width="72" height="24" rx="6" fill="#FFFFFF"/>
-                            <text x="56" y="193" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="900">370 mm</text>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- 우측: 모델 & 컬러 선택 패널 -->
-                <div class="lg:col-span-5 space-y-6">
-                    <!-- 1) 모델 선택 -->
-                    <div>
-                        <h3 class="text-sm font-extrabold text-slate-500 uppercase tracking-wider mb-3">01. 모델 선택</h3>
-                        <div class="space-y-3">
-                            <button type="button" data-sc-model="mesh" class="sc-model-btn w-full text-left p-4 rounded-2xl border-2 border-brand-orange bg-orange-50/50 transition-all">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-base font-extrabold text-navy-900">필터 결합형 업그레이드</span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-orange text-white text-[11px] font-bold">대표 모델</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                                    중앙 Ø200mm 원형 고무 그물망 필터 적용. 낙엽·담배꽁초 차단과 초기 배수 성능이 극대화된 표준형.
-                                </p>
-                            </button>
-
-                            <button type="button" data-sc-model="valve" class="sc-model-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-base font-extrabold text-navy-900">체크밸브형 프리미엄 모델</span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">악취 특화</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                                    체크밸브형 중앙 배수공 적용. 평상시 밀폐력을 높여 상가·보행로의 악취·역류 차단에 최적화된 모델.
-                                </p>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 2) 컬러 선택 -->
-                    <div>
-                        <h3 class="text-sm font-extrabold text-slate-500 uppercase tracking-wider mb-3">02. 컬러 옵션 (3종)</h3>
-                        <div class="grid grid-cols-3 gap-3">
-                            <button type="button" data-sc-color="orange" class="sc-color-btn p-3.5 rounded-2xl border-2 border-brand-orange bg-orange-50/40 text-center transition-all">
-                                <div class="w-9 h-9 rounded-full bg-[#F97316] mx-auto mb-2 ring-2 ring-slate-900/10 shadow-sm"></div>
-                                <div class="text-xs font-extrabold text-navy-900">세이프티 오렌지</div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">높은 시인성</div>
-                            </button>
-
-                            <button type="button" data-sc-color="charcoal" class="sc-color-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white text-center transition-all">
-                                <div class="w-9 h-9 rounded-full bg-[#4B5563] mx-auto mb-2 ring-2 ring-slate-900/10 shadow-sm"></div>
-                                <div class="text-xs font-extrabold text-navy-900">차콜 그레이</div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">모던 인프라</div>
-                            </button>
-
-                            <button type="button" data-sc-color="terracotta" class="sc-color-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white text-center transition-all">
-                                <div class="w-9 h-9 rounded-full bg-[#C85A32] mx-auto mb-2 ring-2 ring-slate-900/10 shadow-sm"></div>
-                                <div class="text-xs font-extrabold text-navy-900">테라코타</div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">도시경관 조화</div>
-                            </button>
-                        </div>
-                        <p id="showcase-color-desc" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3.5 mt-3 leading-relaxed">
-                            <strong class="text-navy-900">세이프티 오렌지:</strong> 시인성이 뛰어나 안전관리 구역 및 지자체 현장 식별이 용이한 대표 컬러입니다.
-                        </p>
-                    </div>
-                </div>
-            </div>
+  <!-- How -->
+  <section id="how" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">HOW IT WORKS</span>
+        <h2>강우량에 따라 3단계로 자동 대응하는 부상 배수 원리</h2>
+        <p>전력이나 복잡한 기계 장치 없이, 발포실리콘 고유의 부력과 상면 경사 설계만으로 완벽하게 작동합니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num" style="background:#0284c7;">1</div>
+          <h3>평상시 (무강우 밀착)</h3>
+          <p>커버가 그레이팅 위에 안정적으로 안착해 낙엽, 담배꽁초, 쓰레기 유입과 하수구 악취·해충을 차단합니다.</p>
         </div>
-    </section>
-
-    <!-- ==================== 6. 프리미엄 설계 디테일 6종 ==================== -->
-    <section id="details" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-14">
-                <span class="text-sm font-extrabold text-brand-orange tracking-wider uppercase">Engineering Details</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-900 mt-2 tracking-tight">
-                    메타커버 프리미엄 설계 디테일 6종
-                </h2>
-                <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                    소재의 부력과 내구성, 보행 안전 마감, 상면 배수 유도 각도, 하부 유실 방지 구조까지 현장의 디테일을 완성했습니다.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- 디테일 1 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 hover:shadow-md transition-all">
-                    <div class="h-36 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 mb-5 flex items-center justify-center overflow-hidden p-4">
-                        <svg viewBox="0 0 200 100" class="w-full h-full">
-                            <rect x="10" y="10" width="180" height="80" rx="14" fill="#F97316" stroke="#FED7AA" stroke-width="2"/>
-                            <g fill="#FFFFFF" opacity="0.32">
-                                <circle cx="42" cy="34" r="5"/><circle cx="70" cy="58" r="3.5"/><circle cx="95" cy="30" r="4"/>
-                                <circle cx="126" cy="64" r="5.5"/><circle cx="156" cy="38" r="4"/><circle cx="54" cy="70" r="3"/>
-                                <circle cx="142" cy="28" r="3"/><circle cx="105" cy="52" r="2.5"/>
-                            </g>
-                            <text x="100" y="55" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">독립 기포 발포실리콘</text>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">1. 발포실리콘 본체</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        가볍고 부력이 뛰어난 고급 발포실리콘을 적용해 야외 사계절 환경(1년+)에서도 경화나 부식 없이 탄성을 유지합니다.
-                    </p>
-                </div>
-
-                <!-- 디테일 2 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 hover:shadow-md transition-all">
-                    <div class="h-36 rounded-xl bg-slate-900 mb-5 flex items-center justify-center overflow-hidden p-4">
-                        <svg viewBox="0 0 200 100" class="w-full h-full">
-                            <path d="M20 82 L20 42 Q20 22 44 22 L180 22 L180 82 Z" fill="#1F2937" stroke="#475569" stroke-width="2"/>
-                            <path d="M26 56 L26 40 Q26 26 44 26 L180 26 L180 56 Z" fill="#F97316"/>
-                            <path d="M16 40 Q16 14 44 14" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="4 3"/>
-                            <text x="112" y="45" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">부드러운 곡면 베벨</text>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">2. 라운드 베벨 엣지</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        모서리를 부드러운 곡면 베벨로 마감하여 보행자 발 걸림을 예방하고, 차량 통과 시 충격을 자연스럽게 분산합니다.
-                    </p>
-                </div>
-
-                <!-- 디테일 3 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 hover:shadow-md transition-all">
-                    <div class="h-36 rounded-xl bg-[#EA580C] mb-5 flex items-center justify-center overflow-hidden p-4">
-                        <svg viewBox="0 0 200 100" class="w-full h-full">
-                            <rect x="8" y="10" width="184" height="80" rx="12" fill="#F97316"/>
-                            <text x="101" y="57" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.3" font-size="22" font-weight="900">MetaCover™</text>
-                            <text x="100" y="56" text-anchor="middle" fill="#7C2D12" fill-opacity="0.72" font-size="22" font-weight="900">MetaCover™</text>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">3. 브랜드 로고 음각</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        인쇄 벗겨짐이 없는 정교한 음각 각인으로 장기 야외 사용 시에도 깔끔한 외관과 공공 제품으로서의 신뢰도를 유지합니다.
-                    </p>
-                </div>
-
-                <!-- 디테일 4 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 hover:shadow-md transition-all">
-                    <div class="h-36 rounded-xl bg-slate-900 mb-5 flex items-center justify-center overflow-hidden p-4">
-                        <svg viewBox="0 0 200 100" class="w-full h-full">
-                            <circle cx="100" cy="50" r="40" fill="#0F172A" stroke="#475569" stroke-width="4"/>
-                            <g stroke="#334155" stroke-width="3.5">
-                                <line x1="76" y1="20" x2="76" y2="80"/>
-                                <line x1="92" y1="12" x2="92" y2="88"/>
-                                <line x1="108" y1="12" x2="108" y2="88"/>
-                                <line x1="124" y1="20" x2="124" y2="80"/>
-                                <line x1="64" y1="36" x2="136" y2="36"/>
-                                <line x1="60" y1="50" x2="140" y2="50"/>
-                                <line x1="64" y1="64" x2="136" y2="64"/>
-                            </g>
-                            <rect x="66" y="40" width="68" height="20" rx="5" fill="#F97316"/>
-                            <text x="100" y="53.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">Ø 200 mm</text>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">4. 중앙 원형 그물망 필터 (Ø200mm)</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        유연한 고무 재질의 중앙 필터가 낙엽·담배꽁초 유입을 1차 차단하고, 소량 강우 시 즉각적인 중앙 배수를 담당합니다.
-                    </p>
-                </div>
-
-                <!-- 디테일 5 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 hover:shadow-md transition-all">
-                    <div class="h-36 rounded-xl bg-slate-900 mb-5 flex items-center justify-center overflow-hidden p-4">
-                        <svg viewBox="0 0 200 100" class="w-full h-full">
-                            <path d="M18 44 Q100 58 182 44 L182 68 L18 68 Z" fill="#F97316"/>
-                            <rect x="18" y="66" width="164" height="8" rx="2" fill="#334155"/>
-                            <text x="34" y="34" text-anchor="middle" fill="#FDBA74" font-size="10" font-weight="800">5.0 mm</text>
-                            <text x="100" y="38" text-anchor="middle" fill="#38BDF8" font-size="10" font-weight="800">3.5 mm (중앙)</text>
-                            <text x="166" y="34" text-anchor="middle" fill="#FDBA74" font-size="10" font-weight="800">5.0 mm</text>
-                            <path d="M44 47 L82 53" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M156 47 L118 53" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                            <text x="100" y="88" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-weight="600">약 25~30% 두께 감소 · 끝단 우선 부유</text>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">5. 상면 경사 구조 (5.0 → 3.5mm)</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        양측 끝단(5.0mm)에서 중앙부(3.5mm)로 얇아지는 설계로 빗물을 중앙 필터로 유도하고, 끝단이 먼저 뜨는 ‘끝단 우선 부유’를 구현합니다.
-                    </p>
-                </div>
-
-                <!-- 디테일 6 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 hover:shadow-md transition-all">
-                    <div class="h-36 rounded-xl bg-slate-900 mb-5 flex items-center justify-center overflow-hidden p-4">
-                        <svg viewBox="0 0 200 100" class="w-full h-full">
-                            <rect x="40" y="16" width="120" height="14" rx="4" fill="#F97316"/>
-                            <rect x="82" y="12" width="36" height="8" rx="2" fill="#1E293B" stroke="#CBD5E1" stroke-width="1"/>
-                            <rect x="91" y="30" width="18" height="44" rx="2" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
-                            <line x1="25" y1="54" x2="88" y2="54" stroke="#64748B" stroke-width="5"/>
-                            <line x1="112" y1="54" x2="175" y2="54" stroke="#64748B" stroke-width="5"/>
-                            <rect x="78" y="72" width="44" height="10" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
-                            <text x="150" y="81" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="700">걸림 구조</text>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">6. 2단 조립식 하부 고정부 4개 (중공 구조)</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        중공 구조의 4개 모서리 고정부가 그레이팅 하단에 걸려 폭우 시에도 유실을 방지하며, 최대 약 5cm 이상 부상 높이를 안정적으로 유지합니다.
-                    </p>
-                </div>
-            </div>
+        <div class="card">
+          <div class="card-num" style="background:#f97316;">2</div>
+          <h3>소량 강우 (끝단 우선 부유)</h3>
+          <p>비가 내리면 양측 끝단이 먼저 살짝 떠오르고, 5.0→3.5mm 상면 경사를 따라 빗물이 중앙 Ø200mm 필터로 유도·배수됩니다.</p>
         </div>
-    </section>
-
-    <!-- ==================== 7. 실증 성능 & 비교표 ==================== -->
-    <section id="comparison" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-14">
-                <span class="text-sm font-extrabold text-brand-orange tracking-wider uppercase">Verification &amp; Comparison</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-900 mt-2 tracking-tight">
-                    공공 방재 기준을 충족하는 실증 성능과 비교
-                </h2>
-            </div>
-
-            <!-- 핵심 검증 지표 카드 3종 -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-                    <span class="text-xs font-extrabold text-brand-orange uppercase">Buoyancy Proof</span>
-                    <div class="text-2xl sm:text-3xl font-black text-navy-900 mt-1.5 mb-2">500g 부상력 검증</div>
-                    <p class="text-sm text-slate-600 leading-relaxed">젖은 낙엽 및 이물질 500g 하중이 얹힌 조건에서도 수위 상승에 따라 안정적으로 부상하는 성능을 검증했습니다.</p>
-                </div>
-                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-                    <span class="text-xs font-extrabold text-drain-600 uppercase">Patent Pending</span>
-                    <div class="text-2xl sm:text-3xl font-black text-navy-900 mt-1.5 mb-2">특허 출원 심사 중</div>
-                    <p class="text-sm text-slate-600 leading-relaxed">발포실리콘 끝단 우선 부유, 상면 경사 유도 및 중앙 그물망 필터 결합 배수 구조의 독자 기술력을 보유하고 있습니다.</p>
-                </div>
-                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-                    <span class="text-xs font-extrabold text-emerald-600 uppercase">Outdoor Durability</span>
-                    <div class="text-2xl sm:text-3xl font-black text-navy-900 mt-1.5 mb-2">야외 1년+ 내구성</div>
-                    <p class="text-sm text-slate-600 leading-relaxed">자외선·동결·차량 통과 환경에 강한 발포실리콘 및 2단 중공 고정부 설계로 장기간 안정적으로 사용할 수 있습니다.</p>
-                </div>
-            </div>
-
-            <!-- 비교 테이블 -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="px-6 py-5 bg-navy-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 class="text-lg font-extrabold">기존 빗물받이 덮개 대비 성능 비교표</h3>
-                    <span class="text-xs text-slate-300">지자체(B2G) · 시설관리(B2B) 기준</span>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[640px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-sm">
-                                <th class="py-4 px-6 font-bold text-slate-700 w-1/4">비교 항목</th>
-                                <th class="py-4 px-6 font-black text-brand-orangeDark bg-orange-50/70 w-1/4 border-x border-brand-orange/20">
-                                    MetaCover™ (메타커버)
-                                </th>
-                                <th class="py-4 px-6 font-bold text-slate-600 w-1/4">기존 그물망 덮개</th>
-                                <th class="py-4 px-6 font-bold text-slate-600 w-1/4">일반 고정형 / 무게추 덮개</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-sm">
-                            <tr>
-                                <td class="py-4 px-6 font-bold text-navy-900">배수 성능</td>
-                                <td class="py-4 px-6 font-bold text-brand-orangeDark bg-orange-50/40 border-x border-brand-orange/15">매우 우수 (중앙 필터 + 360° 우회 배수)</td>
-                                <td class="py-4 px-6 text-rose-600 font-medium">취약 (낙엽 부착 시 급격히 저하)</td>
-                                <td class="py-4 px-6 text-rose-600 font-medium">취약 (개폐 불량·수동 제거 필요)</td>
-                            </tr>
-                            <tr>
-                                <td class="py-4 px-6 font-bold text-navy-900">낙엽·이물질 차단</td>
-                                <td class="py-4 px-6 font-bold text-brand-orangeDark bg-orange-50/40 border-x border-brand-orange/15">우수 (Ø200mm 고무망 + 밀착 차단)</td>
-                                <td class="py-4 px-6 text-slate-600">보통 (악취 차단 불가)</td>
-                                <td class="py-4 px-6 text-slate-600">우수 (단, 빗물 유입 방해 우려)</td>
-                            </tr>
-                            <tr>
-                                <td class="py-4 px-6 font-bold text-navy-900">폭우 대응 (자동 부상)</td>
-                                <td class="py-4 px-6 font-bold text-brand-orangeDark bg-orange-50/40 border-x border-brand-orange/15">자동 부상 (끝단 우선 → 최대 5cm+)</td>
-                                <td class="py-4 px-6 text-slate-500">미지원 (고정식)</td>
-                                <td class="py-4 px-6 text-slate-500">미지원 또는 이물질 끼임 시 고착</td>
-                            </tr>
-                            <tr>
-                                <td class="py-4 px-6 font-bold text-navy-900">유지관리</td>
-                                <td class="py-4 px-6 font-bold text-brand-orangeDark bg-orange-50/40 border-x border-brand-orange/15">간편 (무동력·고장 없음·야외 1년+)</td>
-                                <td class="py-4 px-6 text-slate-600">번거로움 (찢어짐·잦은 교체)</td>
-                                <td class="py-4 px-6 text-slate-600">부식·힌지 고착 및 수거 인력 소요</td>
-                            </tr>
-                            <tr>
-                                <td class="py-4 px-6 font-bold text-navy-900">설치·고정 안정성</td>
-                                <td class="py-4 px-6 font-bold text-brand-orangeDark bg-orange-50/40 border-x border-brand-orange/15">높음 (2단 조립 고정부 4개 · 유실 방지)</td>
-                                <td class="py-4 px-6 text-slate-600">보통 (케이블타이 단선 우려)</td>
-                                <td class="py-4 px-6 text-slate-500">낮음 (유속에 떠내려가거나 파손)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+        <div class="card">
+          <div class="card-num" style="background:#0f172a;">3</div>
+          <h3>강한 강우 (최대 5cm+ 전체 부상)</h3>
+          <p>수위가 상승하면 커버 전체가 떠올라 측면·하부 배수 면적을 최대화하며, 2단 고정부 걸림 구조로 유실 없이 안정 유지됩니다.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 8. 적용 분야 (Use Cases) ==================== -->
-    <section id="usecases" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-14">
-                <span class="text-sm font-extrabold text-brand-orange tracking-wider uppercase">Applications</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-900 mt-2 tracking-tight">
-                    주요 설치 및 적용 분야
-                </h2>
-            </div>
+  <!-- Flood Map Section (In-Page) -->
+  <section id="flood-map">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">FLOOD RISK MAP</span>
+        <h2>하천범람예상도</h2>
+        <p>주요 침수 취약 구역 및 하천 범람 예상 범위를 홈페이지 내에서 바로 확인하실 수 있습니다.</p>
+      </div>
+      <div class="map-frame-wrap">
+        <iframe
+          src="https://ksyunsai.github.io/metacover/"
+          title="메타커버 하천범람예상도"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="group rounded-2xl p-6 bg-white border border-slate-200 hover:border-brand-orange hover:shadow-md transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-brand-orange flex items-center justify-center mb-5 group-hover:bg-brand-orange group-hover:text-white transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">지자체 상습 침수 저지대</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">국지성 호우 시 빗물이 집중되는 저지대 이면도로의 초기 배수 골든타임을 확보합니다.</p>
-                </div>
+  <!-- Showcase -->
+  <section id="showcase" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">MODEL &amp; COLOR</span>
+        <h2>현장 환경에 맞춰 선택하는 모델 및 컬러 옵션</h2>
+        <p>설치 장소의 경관과 안전 식별 목적에 따라 2가지 배수 타입과 3가지 컬러를 선택할 수 있습니다.</p>
+      </div>
+      <div class="showcase-wrap">
+        <div class="showcase-svg-box">
+          <svg viewBox="0 0 540 400" xmlns="http://www.w3.org/2000/svg" aria-label="메타커버 탑뷰 도면">
+            <!-- Outer Frame -->
+            <rect x="30" y="30" width="480" height="340" rx="28" fill="#1e293b" />
+            <!-- Main Body -->
+            <rect id="topBody" x="44" y="44" width="452" height="312" rx="22" fill="#f97316" />
 
-                <div class="group rounded-2xl p-6 bg-white border border-slate-200 hover:border-brand-orange hover:shadow-md transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-brand-orange flex items-center justify-center mb-5 group-hover:bg-brand-orange group-hover:text-white transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">가로수 낙엽 밀집 도로변</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">낙엽이 쌓여도 끝단 우선 부유 구조로 물길을 열어 막힘없는 배수 성능을 유지합니다.</p>
-                </div>
+            <!-- 4 Fix Points -->
+            <g fill="#1e293b">
+              <rect x="76" y="72" width="38" height="30" rx="6" />
+              <rect x="426" y="72" width="38" height="30" rx="6" />
+              <rect x="76" y="298" width="38" height="30" rx="6" />
+              <rect x="426" y="298" width="38" height="30" rx="6" />
+            </g>
+            <g fill="#cbd5e1">
+              <circle cx="95" cy="87" r="5" />
+              <circle cx="445" cy="87" r="5" />
+              <circle cx="95" cy="313" r="5" />
+              <circle cx="445" cy="313" r="5" />
+            </g>
 
-                <div class="group rounded-2xl p-6 bg-white border border-slate-200 hover:border-brand-orange hover:shadow-md transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-brand-orange flex items-center justify-center mb-5 group-hover:bg-brand-orange group-hover:text-white transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">아파트·지하주차장 진입로</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">평상시 단지 내 악취 민원을 해결하고, 폭우 시 지하주차장 빗물 유입을 예방합니다.</p>
-                </div>
+            <!-- Center Mesh Filter -->
+            <g id="modelMesh">
+              <circle cx="270" cy="195" r="88" fill="#0f172a" stroke="#334155" stroke-width="6" />
+              <g stroke="#334155" stroke-width="5">
+                <line x1="210" y1="135" x2="210" y2="255" />
+                <line x1="240" y1="112" x2="240" y2="278" />
+                <line x1="270" y1="107" x2="270" y2="283" />
+                <line x1="300" y1="112" x2="300" y2="278" />
+                <line x1="330" y1="135" x2="330" y2="255" />
+                <line x1="187" y1="165" x2="353" y2="165" />
+                <line x1="182" y1="195" x2="358" y2="195" />
+                <line x1="187" y1="225" x2="353" y2="225" />
+              </g>
+            </g>
 
-                <div class="group rounded-2xl p-6 bg-white border border-slate-200 hover:border-brand-orange hover:shadow-md transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-brand-orange flex items-center justify-center mb-5 group-hover:bg-brand-orange group-hover:text-white transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">상가·전통시장 밀집 지역</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">담배꽁초 무단 투기와 하수구 악취를 막고, 테라코타·차콜 컬러로 깔끔한 거리를 조성합니다.</p>
-                </div>
-            </div>
+            <!-- Center Check Valve (Hidden by default) -->
+            <g id="modelValve" style="display:none;" fill="#0f172a" opacity="0.75">
+              <circle cx="230" cy="165" r="14" />
+              <circle cx="310" cy="165" r="14" />
+              <circle cx="230" cy="225" r="14" />
+              <circle cx="310" cy="225" r="14" />
+            </g>
+
+            <!-- Embossed Logo -->
+            <text x="270" y="330" text-anchor="middle" font-size="22" font-weight="900" fill="rgba(0,0,0,0.28)" letter-spacing="1">MetaCover™</text>
+          </svg>
         </div>
-    </section>
 
-    <!-- ==================== 9. 자주 묻는 질문 (FAQ Accordion) ==================== -->
-    <section id="faq" class="py-20 lg:py-28 bg-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-14">
-                <span class="text-sm font-extrabold text-brand-orange tracking-wider uppercase">FAQ</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-900 mt-2 tracking-tight">
-                    자주 묻는 질문
-                </h2>
-                <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                    지자체 및 시설관리 현장에서 가장 많이 확인하시는 실무 질문들을 정리했습니다.
-                </p>
+        <div>
+          <div class="opt-group">
+            <span class="opt-label">모델 타입 선택</span>
+            <div class="pill-row">
+              <button class="pill-btn active" data-model="mesh" type="button">필터 결합형 (Ø200mm)</button>
+              <button class="pill-btn" data-model="valve" type="button">체크밸브형</button>
             </div>
+          </div>
 
-            <div class="space-y-3.5">
-                <!-- FAQ 1 -->
-                <div class="faq-item open rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden">
-                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
-                        <span class="text-base font-extrabold text-navy-900">Q. 차량이 밟고 지나가도 파손되지 않나요?</span>
-                        <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div class="faq-answer px-5 sm:px-6">
-                        <p class="pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70 pt-4">
-                            메타커버는 탄성과 복원력이 뛰어난 고급 발포실리콘과 라운드 베벨 엣지로 설계되어 보행자 통행은 물론 차량이 밟고 지나가도 깨지거나 영구 변형되지 않고 원형을 회복합니다.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FAQ 2 -->
-                <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden">
-                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
-                        <span class="text-base font-extrabold text-navy-900">Q. 폭우 시 물에 떠서 유실되거나 떠내려가지 않나요?</span>
-                        <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div class="faq-answer px-5 sm:px-6">
-                        <p class="pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70 pt-4">
-                            네 모서리에 장착된 2단 조립식 하부 고정부(중공 구조)가 그레이팅 하단에 견고하게 걸려 있어, 커버가 최대 약 5cm 이상 부상한 상태에서도 급류에 떠내려가지 않고 제자리를 유지합니다.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden">
-                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
-                        <span class="text-base font-extrabold text-navy-900">Q. 기존 도로·아파트 표준 그레이팅에 별도 공사 없이 설치할 수 있나요?</span>
-                        <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div class="faq-answer px-5 sm:px-6">
-                        <p class="pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70 pt-4">
-                            네, 국내 표준 빗물받이 그레이팅에 맞춘 500×370mm 규격으로 제작되어 별도의 토목 공사나 용접 없이 기존 그레이팅 위에 올려 4개 고정부만 체결하면 간편하게 설치가 완료됩니다.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden">
-                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
-                        <span class="text-base font-extrabold text-navy-900">Q. 낙엽이 커버 위에 많이 쌓여 있어도 정상적으로 떠오르나요?</span>
-                        <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div class="faq-answer px-5 sm:px-6">
-                        <p class="pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70 pt-4">
-                            메타커버는 젖은 낙엽 등 500g 하중 조건에서의 부상력 테스트를 완료했습니다. 중앙 필터가 낙엽으로 일시적으로 덮이더라도 수위가 오르면 양측 끝단부터 자동으로 부상해 하부 360° 우회 배수로가 열립니다.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FAQ 5 -->
-                <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden">
-                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
-                        <span class="text-base font-extrabold text-navy-900">Q. 설치 후 별도의 유지관리나 부품 교체가 필요한가요?</span>
-                        <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div class="faq-answer px-5 sm:px-6">
-                        <p class="pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70 pt-4">
-                            전력, 배터리, 금속 힌지가 없는 무동력 순수 부력 구조라 고장이나 부식 걱정이 없습니다. 계절별 일반 노면 청소 시 커버 위 큰 쓰레기만 가볍게 정리해 주시면 장기간 쾌적하게 유지됩니다.
-                        </p>
-                    </div>
-                </div>
+          <div class="opt-group">
+            <span class="opt-label">컬러 옵션 선택</span>
+            <div class="pill-row">
+              <button class="pill-btn active" data-color="#f97316" type="button">
+                <span class="swatch" style="background:#f97316;"></span>세이프티 오렌지
+              </button>
+              <button class="pill-btn" data-color="#334155" type="button">
+                <span class="swatch" style="background:#334155;"></span>차콜 그레이
+              </button>
+              <button class="pill-btn" data-color="#c25e3c" type="button">
+                <span class="swatch" style="background:#c25e3c;"></span>테라코타
+              </button>
             </div>
+          </div>
+
+          <ul class="spec-list">
+            <li><span>제품 규격</span><strong>500 × 370 mm</strong></li>
+            <li><span>중앙 필터 직경</span><strong>Ø 200 mm (유연 고무망)</strong></li>
+            <li><span>상면 경사 두께</span><strong>양측 5.0 mm → 중앙 3.5 mm</strong></li>
+            <li><span>소재</span><strong>고급 발포실리콘 (실리셀폼)</strong></li>
+            <li><span>고정 구조</span><strong>2단 조립식 하부 고정부 4개</strong></li>
+          </ul>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 10. 푸터 (공식 기업 및 연락처 정보) ==================== -->
-    <footer id="footer-contact" class="bg-navy-950 text-slate-300 border-t border-slate-800/80 py-14">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800/80">
-                <!-- 브랜드 요약 -->
-                <div class="md:col-span-5 space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-2xl font-black tracking-tight text-white">Meta<span class="text-brand-orange">Cover</span><sup class="text-xs text-slate-400 ml-0.5">™</sup></span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold">metacover.co.kr</span>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
-                        발포실리콘 자동 부상 구조와 중앙 원형 그물망 필터를 결합한 차세대 스마트 빗물받이 덮개 솔루션.
-                    </p>
-                    <p class="text-xs text-slate-500">특허 출원 심사 중 · 500×370mm 표준 규격</p>
-                </div>
-
-                <!-- 공식 연락처 및 사업자 정보 -->
-                <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                    <div class="p-4 rounded-2xl bg-navy-900/90 border border-slate-800 space-y-2.5">
-                        <div class="text-xs font-extrabold text-brand-orange uppercase tracking-wider">Contact Info</div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-slate-400 w-16 shrink-0">상담전화</span>
-                            <a href="tel:010-2996-6209" class="font-bold text-white hover:text-brand-orange transition-colors">010-2996-6209</a>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-slate-400 w-16 shrink-0">이메일</span>
-                            <a href="mailto:ksyunsai@metacover.co.kr" class="font-bold text-white hover:text-drain-400 transition-colors break-all">ksyunsai@metacover.co.kr</a>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-navy-900/90 border border-slate-800 space-y-2.5">
-                        <div class="text-xs font-extrabold text-drain-400 uppercase tracking-wider">Company Info</div>
-                        <div class="flex items-start gap-2">
-                            <span class="text-slate-400 w-24 shrink-0">주소</span>
-                            <span class="text-slate-200 font-medium">경기도 용인시 기흥구 고매동 44</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-slate-400 w-24 shrink-0">사업자등록번호</span>
-                            <span class="text-slate-200 font-medium">121-43-92750</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-slate-400 w-24 shrink-0">도메인</span>
-                            <a href="https://metacover.co.kr" class="text-slate-200 hover:text-white font-medium transition-colors">metacover.co.kr</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
-                <p>Copyright &copy; MetaCover™. All rights reserved.</p>
-                <p>무단 복제 및 디자인 도용 금지</p>
-            </div>
+  <!-- Details -->
+  <section id="details">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">DESIGN DETAILS</span>
+        <h2>메타커버 프리미엄 설계 디테일 6종</h2>
+        <p>보행 안전성부터 장기 야외 내구성까지 현장의 디테일을 고려해 설계했습니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>발포실리콘 본체</h3>
+          <p>가볍고 부력이 뛰어난 고급 발포실리콘 소재로 야외 직사광선과 기온 변화에도 변형이 적습니다.</p>
         </div>
-    </footer>
+        <div class="card">
+          <h3>라운드 베벨 엣지</h3>
+          <p>가장자리를 부드러운 곡면으로 마감해 보행자 걸림을 방지하고 안전성을 높였습니다.</p>
+        </div>
+        <div class="card">
+          <h3>브랜드 로고 음각</h3>
+          <p>본체 표면에 정교하게 음각 처리된 MetaCover™ 로고로 공공 시설물의 신뢰도를 높입니다.</p>
+        </div>
+        <div class="card">
+          <h3>중앙 원형 그물망 필터</h3>
+          <p>지름 200mm의 유연한 고무 재질 필터가 낙엽·담배꽁초를 걸러주면서도 초기 배수를 원활히 합니다.</p>
+        </div>
+        <div class="card">
+          <h3>상면 경사 구조 (5.0→3.5mm)</h3>
+          <p>양측 끝단에서 중앙부로 갈수록 얇아지는 경사 설계로 빗물을 중앙 필터로 자연스럽게 유도합니다.</p>
+        </div>
+        <div class="card">
+          <h3>2단 조립식 하부 고정부</h3>
+          <p>네 모서리에 배치된 중공 고정 구조가 폭우 시 최대 5cm 이상 부상한 상태에서도 유실을 막아줍니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 인터랙션 및 실시간 애니메이션 스크립트 ==================== -->
-    <script>
-        (function () {
-            /* ---------- 1. 컬러 팔레트 정의 ---------- */
-            const COLOR_MAP = {
-                orange: {
-                    fill: '#F97316',
-                    stroke: '#FED7AA',
-                    name: '세이프티 오렌지 (Safety Orange)',
-                    desc: '<strong class="text-navy-900">세이프티 오렌지:</strong> 시인성이 뛰어나 안전관리 구역 및 지자체 현장 식별이 용이한 대표 컬러입니다.'
-                },
-                charcoal: {
-                    fill: '#4B5563',
-                    stroke: '#CBD5E1',
-                    name: '차콜 그레이 (Charcoal Gray)',
-                    desc: '<strong class="text-navy-900">차콜 그레이:</strong> 아스팔트 도로 및 현대적인 도시 인프라 환경과 자연스럽게 어우러지는 모던 컬러입니다.'
-                },
-                terracotta: {
-                    fill: '#C85A32',
-                    stroke: '#FDBA74',
-                    name: '테라코타 (Terracotta)',
-                    desc: '<strong class="text-navy-900">테라코타:</strong> 보도블록·아파트 단지·상가 보행로의 도시경관과 고급스럽게 조화되는 프리미엄 컬러입니다.'
-                }
-            };
+  <!-- Compare -->
+  <section id="compare" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">COMPARISON</span>
+        <h2>기존 빗물받이 덮개 대비 성능 비교</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>기존 고무판 / 고정 덮개</th>
+              <th>일반 그물망</th>
+              <th>MetaCover™ (메타커버)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>폭우 시 배수 성능</td>
+              <td>배수 불가 (침수 유발)</td>
+              <td>낙엽 부착 시 배수 급감</td>
+              <td class="highlight">수위 연동 자동 부상 (최대 5cm+ 개방)</td>
+            </tr>
+            <tr>
+              <td>낙엽·담배꽁초 차단</td>
+              <td>차단 가능</td>
+              <td>일부 유입 및 끼임</td>
+              <td class="highlight">평상시 밀착 + 중앙 Ø200mm 필터 차단</td>
+            </tr>
+            <tr>
+              <td>설치 및 유지보수</td>
+              <td>우천 시 수동 제거 필요</td>
+              <td>찢어짐·교체 빈번</td>
+              <td class="highlight">기존 그레이팅 무타공 간편 고정</td>
+            </tr>
+            <tr>
+              <td>보행 안전 및 경관</td>
+              <td>미끄러움·경관 저해</td>
+              <td>들뜸 및 걸림 위험</td>
+              <td class="highlight">라운드 베벨 엣지 + 3가지 도시경관 컬러</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-            /* ---------- 2. 모바일 메뉴 토글 ---------- */
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button">기존 도로변 빗물받이 그레이팅에 바로 설치할 수 있나요?<span class="faq-icon">+</span></button>
+          <div class="faq-a">네, 국내 표준 빗물받이 규격(500×370mm)에 맞춰 설계되었으며, 별도 공사 없이 4개의 2단 조립식 하부 고정부를 통해 기존 그레이팅에 간편하게 장착할 수 있습니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">폭우가 쏟아질 때 덮개가 떠내려가지 않나요?<span class="faq-icon">+</span></button>
+          <div class="faq-a">네 모서리의 하부 고정부에 걸림 구조가 적용되어 있어, 수위가 높아져도 최대 약 5cm 이상 높이에서 안정적으로 멈춘 상태로 배수로를 개방하며 유실되지 않습니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">낙엽이 덮개 위에 많이 쌓여 있어도 떠오르나요?<span class="faq-icon">+</span></button>
+          <div class="faq-a">발포실리콘 본체의 높은 부력으로 이물질이 얹힌 상태에서도 수위 상승에 따라 양측 끝단부터 자연스럽게 부상하여 측면과 하부로 빗물을 신속하게 배출합니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            if (mobileBtn && mobileMenu) {
-                mobileBtn.addEventListener('click', () => {
-                    const isHidden = mobileMenu.classList.toggle('hidden');
-                    iconOpen.classList.toggle('hidden', !isHidden);
-                    iconClose.classList.toggle('hidden', isHidden);
-                });
-                document.querySelectorAll('.mobile-nav-link').forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                        iconOpen.classList.remove('hidden');
-                        iconClose.classList.add('hidden');
-                    });
-                });
-            }
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Meta<span>Cover</span>™</div>
+          <p style="font-size:14px; color:#94a3b8; max-width:440px;">
+            낙엽 차단과 자동 배수를 동시에 해결하는 차세대 발포실리콘 부상형 빗물받이 덮개 솔루션.
+          </p>
+        </div>
+        <ul class="footer-info">
+          <li><strong>상담전화:</strong> <a href="tel:010-2996-6209">010-2996-6209</a></li>
+          <li><strong>문의이메일:</strong> <a href="mailto:ksyunsai@metacover.co.kr">ksyunsai@metacover.co.kr</a></li>
+          <li><strong>주소:</strong> 경기도 용인시 기흥구 고매동 44</li>
+          <li><strong>사업자등록번호:</strong> 121-43-92750</li>
+          <li><strong>공식 도메인:</strong> <a href="https://metacover.co.kr">metacover.co.kr</a></li>
+        </ul>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 MetaCover™. All rights reserved.</span>
+        <span>경기도 용인시 기흥구 고매동 44</span>
+      </div>
+    </div>
+  </footer>
 
-            /* ---------- 3. 히어로 3단계 끝단 우선 부유 시뮬레이터 ---------- */
-            const simSlider = document.getElementById('sim-slider');
-            const stageBtns = document.querySelectorAll('.stage-btn');
-            const simColorBtns = document.querySelectorAll('.sim-color-btn');
-            const simTypeBtn = document.getElementById('sim-type-btn');
-            const autoPlayBtn = document.getElementById('sim-autoplay-btn');
-            const autoPlayDot = document.getElementById('autoplay-dot');
-            const autoPlayText = document.getElementById('autoplay-text');
+  <script>
+    // 1. Buoyancy Simulator
+    const slider = document.getElementById('waterSlider');
+    const waterVal = document.getElementById('waterVal');
+    const waterRect = document.getElementById('waterRect');
+    const coverBody = document.getElementById('coverBody');
+    const coverMesh = document.getElementById('coverMesh');
+    const rainDrops = document.getElementById('rainDrops');
+    const flowArrows = document.getElementById('flowArrows');
+    const simStatus = document.getElementById('simStatus');
+    const stageBtns = document.querySelectorAll('.stage-btn');
+    const autoToggle = document.getElementById('autoToggle');
 
-            const simWater = document.getElementById('sim-water');
-            const simRain = document.getElementById('sim-rain');
-            const simOdor = document.getElementById('sim-odor');
-            const simCenterFlow = document.getElementById('sim-center-flow');
-            const simSideFlow = document.getElementById('sim-side-flow');
-            const edgeLiftArrows = document.getElementById('edge-lift-arrows');
-            const heightIndicator = document.getElementById('height-indicator');
-            const stage2Label = document.getElementById('stage2-label');
-            const simBadge = document.getElementById('sim-badge');
-            const simLevelText = document.getElementById('sim-level-text');
-            const simDesc = document.getElementById('sim-desc');
+    function updateSim(val) {
+      const v = Number(val);
+      slider.value = v;
+      waterVal.textContent = v + '%';
 
-            const coverMainPath = document.getElementById('cover-main-path');
-            const coverBevelPath = document.getElementById('cover-bevel-path');
-            const coverCenterFilter = document.getElementById('cover-center-filter');
-            const coverCenterValve = document.getElementById('cover-center-valve');
-            const capLeft = document.getElementById('cap-left');
-            const capRight = document.getElementById('cap-right');
-            const stemLeft = document.getElementById('stem-left');
-            const stemRight = document.getElementById('stem-right');
-            const clipLeft = document.getElementById('clip-left');
-            const clipRight = document.getElementById('clip-right');
-            const leafLeft = document.getElementById('leaf-left');
-            const leafRight = document.getElementById('leaf-right');
+      // Water height
+      const waterY = 175 - (v * 0.55);
+      waterRect.setAttribute('y', waterY);
+      waterRect.setAttribute('height', 220 - waterY);
 
-            let currentLevel = 0;
-            let isMeshType = true;
-            let autoPlayActive = true;
-            let autoPlayTimer = null;
-            const autoStages = [0, 50, 100];
-            let autoStageIdx = 0;
+      // Rain & Flow opacity
+      rainDrops.setAttribute('opacity', v > 10 ? Math.min(1, v / 60) : 0);
+      flowArrows.setAttribute('opacity', v > 20 ? Math.min(1, v / 80) : 0);
 
-            function renderSimulator(val) {
-                const level = Math.max(0, Math.min(100, Number(val)));
-                currentLevel = level;
-                if (simSlider) simSlider.value = level;
+      // Cover bending / lifting
+      let edgeY = 148, midY = 150, meshY = 146;
+      if (v <= 50) {
+        const t = v / 50;
+        edgeY = 148 - t * 14; // 양측 끝단 먼저 부상
+        midY = 150 - t * 3;
+        meshY = 146 - t * 3;
+      } else {
+        const t = (v - 50) / 50;
+        edgeY = 134 - t * 24; // 전체 최대 부상
+        midY = 147 - t * 35;
+        meshY = 143 - t * 35;
+      }
 
-                // 노면 수위 상승 (0 ~ 86px)
-                const waterH = (level / 100) * 86;
-                simWater.setAttribute('y', (225 - waterH).toFixed(1));
-                simWater.setAttribute('height', waterH.toFixed(1));
+      const d = `M 65 ${edgeY} Q 230 ${midY} 395 ${edgeY} L 395 ${edgeY + 10} Q 230 ${midY + 10} 65 ${edgeY + 10} Z`;
+      coverBody.setAttribute('d', d);
+      coverMesh.setAttribute('y', meshY);
 
-                // 끝단 우선 부유 및 전체 부상 곡률 계산
-                let edgeLift = 0;
-                let centerLift = 0;
+      // Active button & status text
+      stageBtns.forEach(b => b.classList.remove('active'));
+      if (v < 25) {
+        stageBtns[0].classList.add('active');
+        simStatus.innerHTML = '<strong>1단계 평상시:</strong> 커버가 그레이팅에 밀착되어 낙엽·담배꽁초·악취 유입을 차단합니다.';
+      } else if (v < 75) {
+        stageBtns[1].classList.add('active');
+        simStatus.innerHTML = '<strong>2단계 소량 강우:</strong> 양측 끝단이 먼저 떠올라 빗물을 중앙 Ø200mm 필터로 유도·배수합니다.';
+      } else {
+        stageBtns[2].classList.add('active');
+        simStatus.innerHTML = '<strong>3단계 강한 강우:</strong> 커버 전체가 최대 5cm+ 부상해 배수 면적을 최대화하며 고정부로 안정 유지됩니다.';
+      }
+    }
 
-                if (level <= 15) {
-                    edgeLift = 0;
-                    centerLift = 0;
-                } else if (level <= 65) {
-                    const t = (level - 15) / 50;
-                    edgeLift = t * 28;
-                    centerLift = t * 9;
-                } else {
-                    const t = (level - 65) / 35;
-                    edgeLift = 28 + t * 26;
-                    centerLift = 9 + t * 34;
-                }
+    slider.addEventListener('input', (e) => {
+      stopAuto();
+      updateSim(e.target.value);
+    });
 
-                const edgeTopY = 206 - edgeLift;
-                const edgeBotY = 218 - edgeLift;
-                const centerTopY = 213 - centerLift;
-                const centerBotY = 222 - centerLift;
+    stageBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopAuto();
+        updateSim(btn.dataset.level);
+      });
+    });
 
-                const ctrlTopY = 2 * centerTopY - edgeTopY;
-                const ctrlBotY = 2 * centerBotY - edgeBotY;
-                const bevelBotEdgeY = 225 - edgeLift;
-                const bevelBotCenterY = 225 - centerLift;
-                const ctrlBevelBotY = 2 * bevelBotCenterY - bevelBotEdgeY;
+    let autoTimer = null;
+    let autoStep = 0;
+    const autoLevels = [0, 50, 100];
 
-                coverMainPath.setAttribute(
-                    'd',
-                    `M 122 ${edgeTopY.toFixed(1)} Q 280 ${ctrlTopY.toFixed(1)} 438 ${edgeTopY.toFixed(1)} L 438 ${edgeBotY.toFixed(1)} Q 280 ${ctrlBotY.toFixed(1)} 122 ${edgeBotY.toFixed(1)} Z`
-                );
-                coverBevelPath.setAttribute(
-                    'd',
-                    `M 122 ${(edgeBotY - 2).toFixed(1)} Q 280 ${(ctrlBotY - 2).toFixed(1)} 438 ${(edgeBotY - 2).toFixed(1)} L 438 ${bevelBotEdgeY.toFixed(1)} Q 280 ${ctrlBevelBotY.toFixed(1)} 122 ${bevelBotEdgeY.toFixed(1)} Z`
-                );
+    function startAuto() {
+      autoToggle.textContent = '자동재생: ON';
+      autoTimer = setInterval(() => {
+        autoStep = (autoStep + 1) % autoLevels.length;
+        updateSim(autoLevels[autoStep]);
+      }, 2400);
+    }
 
-                // 중앙 필터/체크밸브 위치 연동
-                coverCenterFilter.setAttribute('transform', `translate(0, ${(-centerLift).toFixed(1)})`);
-                coverCenterValve.setAttribute('transform', `translate(0, ${(-centerLift).toFixed(1)})`);
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      autoToggle.textContent = '자동재생: OFF';
+    }
 
-                // 2단 조립식 하부 고정부 및 걸림 턱 연동
-                const postLift = edgeLift * 0.72 + centerLift * 0.28;
-                const clampedPostLift = Math.min(postLift, 38);
+    autoToggle.addEventListener('click', () => {
+      if (autoTimer) stopAuto();
+      else startAuto();
+    });
 
-                capLeft.setAttribute('y', (203 - postLift).toFixed(1));
-                capRight.setAttribute('y', (203 - postLift).toFixed(1));
-                stemLeft.setAttribute('y', (210 - clampedPostLift).toFixed(1));
-                stemRight.setAttribute('y', (210 - clampedPostLift).toFixed(1));
-                clipLeft.setAttribute('y', (264 - clampedPostLift).toFixed(1));
-                clipRight.setAttribute('y', (264 - clampedPostLift).toFixed(1));
+    startAuto();
 
-                // 낙엽 위치 연동
-                const leafTilt = (edgeLift - centerLift) * 0.45;
-                leafLeft.setAttribute('transform', `translate(132, ${(198 - edgeLift).toFixed(1)}) rotate(${(-leafTilt).toFixed(1)})`);
-                leafRight.setAttribute('transform', `translate(404, ${(197 - edgeLift).toFixed(1)}) rotate(${(10 + leafTilt).toFixed(1)})`);
+    // 2. Model & Color Showcase
+    const topBody = document.getElementById('topBody');
+    const modelMesh = document.getElementById('modelMesh');
+    const modelValve = document.getElementById('modelValve');
 
-                // 단계별 상태 및 시각 효과 업데이트
-                if (level <= 15) {
-                    simRain.setAttribute('opacity', '0');
-                    simRain.classList.remove('rain-heavy');
-                    simOdor.setAttribute('opacity', '1');
-                    simCenterFlow.setAttribute('opacity', '0');
-                    simSideFlow.setAttribute('opacity', '0');
-                    edgeLiftArrows.setAttribute('opacity', '0');
-                    heightIndicator.setAttribute('opacity', '0');
-                    stage2Label.setAttribute('opacity', '0');
+    document.querySelectorAll('[data-model]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-model]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isMesh = btn.dataset.model === 'mesh';
+        modelMesh.style.display = isMesh ? 'block' : 'none';
+        modelValve.style.display = isMesh ? 'none' : 'block';
+      });
+    });
 
-                    simBadge.textContent = '1단계 · 평상시 (무강우)';
-                    simBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-200 border border-slate-600';
-                    simLevelText.textContent = `수위 ${level}% · 평상시`;
-                    simDesc.textContent = '커버가 그레이팅에 안정적으로 안착하여 악취·담배꽁초·낙엽 유입을 차단합니다.';
-                } else if (level <= 65) {
-                    simRain.setAttribute('opacity', '0.7');
-                    simRain.classList.remove('rain-heavy');
-                    simOdor.setAttribute('opacity', '0');
-                    simCenterFlow.setAttribute('opacity', '1');
-                    simSideFlow.setAttribute('opacity', '0');
-                    edgeLiftArrows.setAttribute('opacity', '1');
-                    heightIndicator.setAttribute('opacity', '0');
-                    stage2Label.setAttribute('opacity', '1');
+    document.querySelectorAll('[data-color]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-color]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        topBody.setAttribute('fill', btn.dataset.color);
+        coverBody.setAttribute('fill', btn.dataset.color);
+      });
+    });
 
-                    simBadge.textContent = '2단계 · 소량 강우 (끝단 우선 부유)';
-                    simBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-drain-500/20 text-drain-400 border border-drain-400/40';
-                    simLevelText.textContent = `수위 ${level}% · 초기 배수`;
-                    simDesc.textContent = '양측 끝단(5.0mm)이 먼저 살짝 부상하여 빗물을 중앙 Ø200mm 필터로 유도·배수(고임 방지)합니다.';
-                } else {
-                    simRain.setAttribute('opacity', '1');
-                    simRain.classList.add('rain-heavy');
-                    simOdor.setAttribute('opacity', '0');
-                    simCenterFlow.setAttribute('opacity', '1');
-                    simSideFlow.setAttribute('opacity', '1');
-                    edgeLiftArrows.setAttribute('opacity', '1');
-                    heightIndicator.setAttribute('opacity', '1');
-                    stage2Label.setAttribute('opacity', '0');
-
-                    simBadge.textContent = '3단계 · 강한 강우 (최대 5cm+ 부상)';
-                    simBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-orange text-white border border-orange-400';
-                    simLevelText.textContent = `수위 ${level}% · 폭우 완전 개방`;
-                    simDesc.textContent = '커버 전체가 최대 약 5cm 이상 부상해 배수 면적을 극대화하며, 하부 고정부 걸림 구조가 유실을 방지합니다.';
-                }
-
-                // 단계 버튼 스타일 동기화
-                stageBtns.forEach(btn => {
-                    const target = Number(btn.dataset.stage);
-                    const active =
-                        (target === 0 && level <= 15) ||
-                        (target === 50 && level > 15 && level <= 65) ||
-                        (target === 100 && level > 65);
-
-                    btn.className = active
-                        ? 'stage-btn px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-brand-orange text-white shadow-sm transition-all'
-                        : 'stage-btn px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-navy-900 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all';
-                });
-            }
-
-            let animFrameId = null;
-            function animateToLevel(targetLevel) {
-                if (animFrameId) cancelAnimationFrame(animFrameId);
-                const startLevel = currentLevel;
-                const diff = targetLevel - startLevel;
-                const duration = 650;
-                const startTime = performance.now();
-
-                function step(now) {
-                    const elapsed = now - startTime;
-                    const progress = Math.min(1, elapsed / duration);
-                    const eased = 1 - Math.pow(1 - progress, 3);
-                    renderSimulator(Math.round(startLevel + diff * eased));
-                    if (progress < 1) {
-                        animFrameId = requestAnimationFrame(step);
-                    }
-                }
-                animFrameId = requestAnimationFrame(step);
-            }
-
-            function stopAutoPlay() {
-                autoPlayActive = false;
-                if (autoPlayTimer) clearInterval(autoPlayTimer);
-                autoPlayDot.classList.remove('animate-ping', 'bg-brand-orange');
-                autoPlayDot.classList.add('bg-slate-500');
-                autoPlayText.textContent = '자동재생 OFF';
-                autoPlayBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-400 transition-colors';
-            }
-
-            function startAutoPlay() {
-                autoPlayActive = true;
-                if (autoPlayTimer) clearInterval(autoPlayTimer);
-                autoPlayDot.classList.remove('bg-slate-500');
-                autoPlayDot.classList.add('animate-ping', 'bg-brand-orange');
-                autoPlayText.textContent = '자동재생 ON';
-                autoPlayBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-orange/20 hover:bg-brand-orange/30 border border-brand-orange/50 text-xs font-bold text-orange-300 transition-colors';
-
-                autoPlayTimer = setInterval(() => {
-                    autoStageIdx = (autoStageIdx + 1) % autoStages.length;
-                    animateToLevel(autoStages[autoStageIdx]);
-                }, 2800);
-            }
-
-            if (autoPlayBtn) {
-                autoPlayBtn.addEventListener('click', () => {
-                    if (autoPlayActive) stopAutoPlay();
-                    else startAutoPlay();
-                });
-            }
-
-            if (simSlider) {
-                simSlider.addEventListener('input', (e) => {
-                    stopAutoPlay();
-                    renderSimulator(e.target.value);
-                });
-            }
-
-            stageBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    stopAutoPlay();
-                    animateToLevel(Number(btn.dataset.stage));
-                });
-            });
-
-            simColorBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const key = btn.dataset.simColor;
-                    const cfg = COLOR_MAP[key];
-                    coverMainPath.setAttribute('fill', cfg.fill);
-                    coverMainPath.setAttribute('stroke', cfg.stroke);
-
-                    simColorBtns.forEach(b => b.classList.remove('ring-2', 'ring-white', 'ring-offset-2', 'ring-offset-navy-900'));
-                    btn.classList.add('ring-2', 'ring-white', 'ring-offset-2', 'ring-offset-navy-900');
-                });
-            });
-
-            if (simTypeBtn) {
-                simTypeBtn.addEventListener('click', () => {
-                    isMeshType = !isMeshType;
-                    coverCenterFilter.setAttribute('opacity', isMeshType ? '1' : '0');
-                    coverCenterValve.setAttribute('opacity', isMeshType ? '0' : '1');
-                    simTypeBtn.textContent = isMeshType ? '필터 결합형' : '체크밸브형';
-                });
-            }
-
-            renderSimulator(0);
-            startAutoPlay();
-
-            /* ---------- 4. 제품 쇼케이스 (모델 & 컬러 스위처) ---------- */
-            const scBody = document.getElementById('sc-body');
-            const scMeshGroup = document.getElementById('sc-mesh-group');
-            const scValveGroup = document.getElementById('sc-valve-group');
-            const scModelTag = document.getElementById('showcase-model-tag');
-            const scColorTag = document.getElementById('showcase-color-tag');
-            const scColorDesc = document.getElementById('showcase-color-desc');
-            const scModelBtns = document.querySelectorAll('.sc-model-btn');
-            const scColorBtns = document.querySelectorAll('.sc-color-btn');
-
-            scModelBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const isMesh = btn.dataset.scModel === 'mesh';
-                    scMeshGroup.setAttribute('opacity', isMesh ? '1' : '0');
-                    scValveGroup.setAttribute('opacity', isMesh ? '0' : '1');
-                    scModelTag.textContent = isMesh ? '필터 결합형 업그레이드' : '체크밸브형 프리미엄 모델';
-
-                    scModelBtns.forEach(b => {
-                        b.className = 'sc-model-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all';
-                    });
-                    btn.className = 'sc-model-btn w-full text-left p-4 rounded-2xl border-2 border-brand-orange bg-orange-50/50 transition-all';
-                });
-            });
-
-            scColorBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const cfg = COLOR_MAP[btn.dataset.scColor];
-                    scBody.setAttribute('fill', cfg.fill);
-                    scColorTag.textContent = cfg.name;
-                    scColorDesc.innerHTML = cfg.desc;
-
-                    scColorBtns.forEach(b => {
-                        b.className = 'sc-color-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white text-center transition-all';
-                    });
-                    btn.className = 'sc-color-btn p-3.5 rounded-2xl border-2 border-brand-orange bg-orange-50/40 text-center transition-all';
-                });
-            });
-
-            /* ---------- 5. FAQ 아코디언 ---------- */
-            document.querySelectorAll('.faq-toggle').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const item = btn.closest('.faq-item');
-                    const wasOpen = item.classList.contains('open');
-                    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
-                    if (!wasOpen) item.classList.add('open');
-                });
-            });
-        })();
-    </script>
+    // 3. FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
 </body>
 </html>
